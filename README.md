@@ -83,6 +83,8 @@ uv run rag grade eval/results/<plik>_ocena.csv   # podsumowanie oceny odpowiedzi
 
 Przy `--generate` ewaluacja zapisuje w `eval/results/` także arkusz `…_ocena.csv` (otwiera się w Excelu i Google Sheets). Kolumna `ocena_wstepna` jest wypełniana automatycznie - m.in. na podstawie tego, czy kwoty, punkty i inne liczby z oczekiwanej odpowiedzi pojawiają się w odpowiedzi systemu. W kolumnie `ocena` wpisujecie ręcznie `poprawna`, `błędna` albo `poprawna_odmowa`; ma ona pierwszeństwo przed oceną wstępną. `uv run rag grade` liczy z arkusza wyniki per kategoria i zapisuje tabelę `…_wynik.md`.
 
+Folder `eval/results/` jest ignorowany przez gita (brudnopis na próbne uruchomienia). Pomiary, które idą do raportu, przenosimy do osobnego folderu w `eval/`, np. `eval/baseline/` dla wyniku bazowego.
+
 Przed pierwszym uruchomieniem ustaw zmienną systemową `OLLAMA_CONTEXT_LENGTH=8192` i zrestartuj Ollamę - inaczej Ollama po cichu obcina zbyt długi prompt (szczegóły w README_orig.md).
 
 ## 6. Wynik bazowy (E1)
@@ -92,4 +94,4 @@ Przed pierwszym uruchomieniem ustaw zmienną systemową `OLLAMA_CONTEXT_LENGTH=8
 - **Konfiguracja:** LLM `…`, embedding `qwen3-embedding:0.6b`, chunking `recursive` 800/120, `TOP_K=5`, structured output `…`
 - **Retrieval:** recall@1 / recall@3 / recall@5, MRR - …
 - **Odpowiedzi:** poprawne / błędne / poprawne odmowy - osobno dla `easy`, `multi` i `out_of_scope`
-- **Plik z wynikami:** …
+- **Pliki z wynikami:** `eval/baseline/` - wyniki (`.json`), raport (`.md`), arkusz ocen (`_ocena.csv`) i jego podsumowanie (`_ocena_wynik.md`)

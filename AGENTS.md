@@ -77,7 +77,8 @@ także `make eval` i porównaj z poprzednim wynikiem w `eval/results/`.
   to jawny, zrozumiały kod. LLM i embeddingi wyłącznie przez SDK `openai` z `base_url`.
 - **Nie instaluj niczego globalnie** (`pip install`, `brew install`, `npm -g`) bez pytania użytkownika.
 - **Nie commituj** `.env`, kluczy API, `eval/results/*`, `.qdrant/`. Wyjątek: PDF-y w `data/raw` są
-  w repo celowo (publiczne akty prawne) – nie usuwaj ich z gita.
+  w repo celowo (publiczne akty prawne) – nie usuwaj ich z gita. Oficjalne pomiary (te do raportu)
+  przenosimy z `eval/results/` do osobnego folderu w `eval/`, np. `eval/baseline/` – te foldery są w repo.
 - **Nie zmieniaj oczekiwanych odpowiedzi** w `eval/golden_set.jsonl` bez zgody zespołu – zestaw jest
   zamrożony przed pomiarem bazowym, a porównania przed/po wymagają tej samej wersji.
 - Nie zmieniaj `EMBED_MODEL` w kodzie ani domyślnych wartości bez ponownego ingestu i aktualizacji README.

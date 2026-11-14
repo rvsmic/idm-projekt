@@ -1,0 +1,4059 @@
+{
+  "config": {
+    "llm_base_url": "http://localhost:11434/v1",
+    "llm_api_key": "***",
+    "llm_model": "qwen3.5:4b",
+    "llm_reasoning_effort": "none",
+    "llm_temperature": 0.0,
+    "embed_base_url": "http://localhost:11434/v1",
+    "embed_api_key": "***",
+    "embed_model": "qwen3-embedding:0.6b",
+    "embed_query_instruction": "Given a question, retrieve passages from the documents that answer it",
+    "data_dir": "data/raw",
+    "qdrant_url": "http://localhost:6333",
+    "collection": "docs",
+    "top_k": 5,
+    "chunking": "recursive",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "structured_output": "auto"
+  },
+  "rows": [
+    {
+      "id": "s1",
+      "question": "Jaka jest maksymalna prędkość osobówki na polskiej autostradzie?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Maksymalna dopuszczalna prędkość samochodu osobowego na autostradzie wynosi 140 km/h [2].",
+      "expected": "Maksymalna dopuszczalna prędkość samochodu osobowego na autostradzie wynosi 140 km/h.",
+      "citations": [
+        2
+      ],
+      "latency_s": 5.41,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p32"
+      ],
+      "ctx_chars": 3518,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s2",
+      "question": "Ile można jechać zwykłym samochodem na dwujezdniowej drodze ekspresowej?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Na dwujezdniowej drodze ekspresowej zwykły samochód może jeździć z prędkością do 80 km/h [1].",
+      "expected": "Na drodze ekspresowej dwujezdniowej dopuszczalna prędkość samochodu osobowego wynosi 120 km/h.",
+      "citations": [
+        1
+      ],
+      "latency_s": 5.4,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p32"
+      ],
+      "ctx_chars": 2465,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s3",
+      "question": "Jaki jest limit prędkości dla osobówki na jednojezdniowej ekspresówce?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Limit prędkości dla samochodu osobowego (w tym osobówki) na drodze ekspresowej jednojezdniowej wynosi 120 km/h [4].",
+      "expected": "Na drodze ekspresowej jednojezdniowej dopuszczalna prędkość samochodu osobowego wynosi 100 km/h.",
+      "citations": [
+        4
+      ],
+      "latency_s": 5.71,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p32"
+      ],
+      "ctx_chars": 3453,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s4",
+      "question": "Ile można jechać poza terenem zabudowanym na zwykłej drodze jednojezdniowej?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Poza obszarem zabudowanym na pozostałych drogach (w tym na zwykłej drodze jednojezdniowej) dopuszczalna prędkość wynosi 90 km/h [3].",
+      "expected": "Poza obszarem zabudowanym na drodze jednojezdniowej dwukierunkowej dopuszczalna prędkość samochodu osobowego wynosi 90 km/h.",
+      "citations": [
+        3
+      ],
+      "latency_s": 5.76,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p32"
+      ],
+      "ctx_chars": 3603,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s5",
+      "question": "Jaki jest limit prędkości poza terenem zabudowanym na drodze dwujezdniowej z co najmniej dwoma pasami w każdą stronę, jeśli nie jest to ekspresówka?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Limit prędkości wynosi 100 km/h dla samochodu osobowego, motocykla lub pojazdu o masie do 3,5 t [1]. Dla zespołu pojazdów lub innych pojazdów wymienionych w pkt 2 ust. 3 art. 21 limit wynosi 80 km/h [2].",
+      "expected": "Na drodze dwujezdniowej poza obszarem zabudowanym o co najmniej dwóch pasach ruchu dla każdego kierunku dopuszczalna prędkość samochodu osobowego wynosi 100 km/h.",
+      "citations": [
+        1,
+        2
+      ],
+      "latency_s": 6.16,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p32"
+      ],
+      "ctx_chars": 3508,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s6",
+      "question": "Czy w nocy w terenie zabudowanym nadal obowiązuje limit 50 km/h, czy można jechać 60 km/h?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W dokumentach nie ma informacji o zmianie limitu prędkości w nocy ani możliwości jazdy z 60 km/h w terenie zabudowanym. Dokumenty wskazują, że na obszarze zabudowanym obowiązuje limit 50 km/h [2], ale nie precyzują on jego obowiązku w godzinach nocnych.",
+      "expected": "Dopuszczalna prędkość w obszarze zabudowanym wynosi 50 km/h przez całą dobę (zarówno w dzień, jak i w nocy).",
+      "citations": [
+        2
+      ],
+      "latency_s": 6.11,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p32"
+      ],
+      "ctx_chars": 3513,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s7",
+      "question": "Z jaką maksymalną prędkością wolno jechać w strefie zamieszkania?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W strefie zamieszkania dopuszczalna prędkość wynosi 20 km/h [2].",
+      "expected": "W strefie zamieszkania dopuszczalna prędkość pojazdu wynosi 20 km/h.",
+      "citations": [
+        2
+      ],
+      "latency_s": 5.630000000000001,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p33"
+      ],
+      "ctx_chars": 3886,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s8",
+      "question": "Ile może jechać samochód z przyczepą na autostradzie i drodze ekspresowej?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Samochód z przyczepą może jeździć po autostradzie i drodze ekspresowej z prędkością do 100 km/h, pod warunkiem spełnienia dodatkowych warunków technicznych określonych w przepisach [4].",
+      "expected": "Zespół pojazdów (samochód z przyczepą) może poruszać się po autostradzie lub drodze ekspresowej z maksymalną prędkością 80 km/h.",
+      "citations": [
+        4
+      ],
+      "latency_s": 5.73,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p59"
+      ],
+      "ctx_chars": 3228,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s9",
+      "question": "Jaka jest maksymalna prędkość auta z przyczepą poza terenem zabudowanym na zwykłej drodze jednojezdniowej?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Dokumenty nie zawierają informacji o maksymalnej prędkości auta z przyczepą na zwykłej drodze jednojezdniowej. W podanym kontekście określono prędkość dla zespołów pojazdów (pkt 2 ust. 2) tylko w odniesieniu do autostrad, dróg ekspresowych i dwujezdniowych, ale nie dla pozostałych dróg [1].",
+      "expected": "Poza obszarem zabudowanym na zwykłej drodze jednojezdniowej dopuszczalna prędkość zespołu pojazdów (auta z przyczepą) wynosi 70 km/h.",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.26,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p32"
+      ],
+      "ctx_chars": 3527,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s10",
+      "question": "Jaki jest limit prędkości dla ciężarówki o DMC powyżej 3,5 t na autostradzie?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Dokumenty nie zawierają informacji o limicie prędkości dla ciężarówek o DMC powyżej 3,5 t.",
+      "expected": "Dopuszczalna prędkość samochodu ciężarowego o dopuszczalnej masie całkowitej przekraczającej 3,5 t na autostradzie i drodze ekspresowej wynosi 80 km/h.",
+      "citations": [],
+      "latency_s": 5.43,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3137,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s11",
+      "question": "Z jaką prędkością może jechać autokar spełniający dodatkowe warunki techniczne (tzw. Tempo 100) na autostradzie?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Autokar spełniający dodatkowe warunki techniczne może jeździć na autostradzie z prędkością 100 km/h [4].",
+      "expected": "Autobus spełniający dodatkowe warunki techniczne może poruszać się po autostradzie i drodze ekspresowej z prędkością do 100 km/h.",
+      "citations": [
+        4
+      ],
+      "latency_s": 5.71,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p32"
+      ],
+      "ctx_chars": 3491,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s12",
+      "question": "Jaki odstęp trzeba zachować od auta przed sobą, jadąc 140 km/h autostradą?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Kierujący pojazdem na autostradzie musi zachować minimalny odstęp wyrażony w metrach nie mniejszy niż połowa liczby określającej prędkość pojazdu w kilometrach na godzinę [1]. Przy prędkości 140 km/h odstęp wynosi co najmniej 70 metrów (połowa z 140). Przepis ten nie stosuje się podczas manewru wyprzedzania [1].",
+      "expected": "Minimalny odstęp w metrach wynosi połowę aktualnej prędkości wyrażonej w km/h, więc przy 140 km/h należy zachować co najmniej 70 metrów odstępu.",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.47,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p31"
+      ],
+      "ctx_chars": 3460,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s13",
+      "question": "Jadę 100 km/h drogą ekspresową - jaki odstęp od poprzedzającego auta muszę zachować?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Musisz zachować odstęp nie mniejszy niż połowa liczby określającej prędkość pojazdu w kilometrach na godzinę, czyli 50 metrów [2].",
+      "expected": "Minimalny odstęp na drodze ekspresowej to połowa prędkości w metrach, czyli przy 100 km/h należy trzymać minimum 50 metrów odstępu.",
+      "citations": [
+        2
+      ],
+      "latency_s": 5.6899999999999995,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p31"
+      ],
+      "ctx_chars": 3434,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s14",
+      "question": "Czy są sytuacje, w których na autostradzie nie trzeba zachowywać odstępu równego połowie prędkości?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Tak, przepisy o minimalnym odstawie na autostradzie nie stosują się podczas manewru wyprzedzania [1].",
+      "expected": "Zasada zachowania minimalnego odstępu równego połowie prędkości na autostradzie i drodze ekspresowej nie dotyczy przypadków, w których kierujący wykonuje manewr wyprzedzania.",
+      "citations": [
+        1
+      ],
+      "latency_s": 5.45,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p31"
+      ],
+      "ctx_chars": 3460,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s15",
+      "question": "Jaki odstęp trzeba zachować w tunelu dłuższym niż 500 metrów - podczas jazdy i po zatrzymaniu?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Podczas jazdy w tunelu o długości przekraczającej 500 m, kierujący pojazdem jest obowiązany utrzymywać odstęp nie mniejszy niż 50 m (jeśli pojazd ma masę do 3,5 t lub jest autobusem) oraz 80 m (w pozostałych przypadkach), chyba że organ zarządzający ruchem zmienił ten odstęp za pomocą znaków drogowych [1]. Po zatrzymaniu w tunelu odstęp musi wynosić co najmniej 5 m [2].",
+      "expected": "Poza obszarem zabudowanym w tunelach o długości przekraczającej 500 m kierujący pojazdem o DMC do 3,5 t musi utrzymywać odstęp co najmniej 50 metrów, a pojazdem cięższym - 80 metrów (podczas zatrzymania w tunelu minimum 5 metrów).",
+      "citations": [
+        1,
+        2
+      ],
+      "latency_s": 6.6899999999999995,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p32",
+        "prawo_o_ruchu_drogowym.pdf#p57"
+      ],
+      "ctx_chars": 3700,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s16",
+      "question": "Kiedy pieszy ma pierwszeństwo przed samochodem na pasach?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Na podstawie dostarczonego kontekstu nie ma informacji o tym, kiedy pieszy ma pierwszeństwo przed samochodem na pasach.",
+      "expected": "Pieszy ma pierwszeństwo przed pojazdem (z wyjątkiem tramwaju) zarówno wtedy, gdy znajduje się już na przejściu dla pieszych, jak i wtedy, gdy na to przejście wchodzi.",
+      "citations": [],
+      "latency_s": 5.52,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3107,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s17",
+      "question": "Czy pieszy ma pierwszeństwo przed tramwajem, gdy dopiero wchodzi na pasy?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Tak, pieszy ma pierwszeństwo przed tramwajem, gdy wchodzi na przejście dla pieszych [4].",
+      "expected": "Nie, pieszy wchodzący na przejście dla pieszych nie ma pierwszeństwa przed tramwajem; nabywa je dopiero wtedy, gdy znajduje się już na tym przejściu.",
+      "citations": [
+        4
+      ],
+      "latency_s": 5.24,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p26"
+      ],
+      "ctx_chars": 3078,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.25
+    },
+    {
+      "id": "s18",
+      "question": "Czy pieszy może korzystać z telefonu, przechodząc przez pasy, i co dokładnie jest zabronione?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Pieszy nie może korzystać z telefonu lub innego urządzenia elektronicznego podczas wchodzenia lub przechodzenia przez jezdnię, drogę dla rowerów lub torowisko (w tym przejścia dla pieszych), jeśli czynny ten prowadzi do ograniczenia możliwości obserwacji sytuacji na drodze [1]. Zabronione jest korzystanie z urządzeń w sposób utrudniający widoczność drogi [2].",
+      "expected": "Pieszemu zabrania się korzystania z telefonu lub innego urządzenia elektronicznego podczas wchodzenia lub przechodzenia przez jezdnię, drogę dla rowerów lub torowisko w sposób prowadzący do ograniczenia możliwości obserwacji sytuacji.",
+      "citations": [
+        1,
+        2
+      ],
+      "latency_s": 6.36,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p27",
+        "taryfikator_mandatow.pdf#p3"
+      ],
+      "ctx_chars": 2784,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s19",
+      "question": "Jakie pierwszeństwo i prawa ma pieszy w strefie zamieszkania?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W strefie zamieszkania pieszy korzysta z całej szerokości drogi i ma pierwszeństwo przed pojazdem oraz osobą poruszającą się przy użyciu urządzenia wspomagającego ruch [2]. Kolumna pieszych może się poruszać tylko prawą stroną jezdni, chyba że jest to pieszy w wieku do 10 lat, wtedy stosuje się inne przepisy [3]. Pieszy ma również pierwszeństwo przed pojazdem przy cofaniu, przejeżdżaniu przez drogę dla pieszych lub rowerów oraz podczas włączania się do ruchu [4].",
+      "expected": "W strefie zamieszkania pieszy może korzystać z całej szerokości drogi i ma bezwzględne pierwszeństwo przed pojazdem.",
+      "citations": [
+        2,
+        3,
+        4
+      ],
+      "latency_s": 6.76,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p46",
+        "taryfikator_mandatow.pdf#p3",
+        "taryfikator_punktow.pdf#p8"
+      ],
+      "ctx_chars": 2971,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s20",
+      "question": "Kiedy pieszy musi mieć widoczne odblaski, idąc poboczem?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Pieszy musi mieć widoczne odblaski, gdy porusza się po drodze po zmierzchu poza obszarem zabudowanym. Jeśli pieszy idzie po chodniku lub drodze dla pieszych (lub ich braku – poboczu), nie ma w kontekście wymogu stosowania odblasków określony czas ani miejsce, chyba że porusza się po drodze przeznaczonej wyłącznie dla pieszych lub po chodniku [4].",
+      "expected": "Pieszy poruszający się po drodze po zmierzchu poza obszarem zabudowanym jest obowiązany używać elementów odblaskowych w sposób widoczny dla innych uczestników ruchu.",
+      "citations": [
+        4
+      ],
+      "latency_s": 6.26,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p2"
+      ],
+      "ctx_chars": 3758,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s21",
+      "question": "Nie ma chodnika ani pobocza - którą stroną drogi powinien iść pieszy?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Pieszy jest obowiązany iść lewą stroną drogi [1].",
+      "expected": "Pieszy obowiązany jest iść lewą stroną drogi (twarzą do nadjeżdżających pojazdów).",
+      "citations": [
+        1
+      ],
+      "latency_s": 5.15,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p24"
+      ],
+      "ctx_chars": 3609,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s22",
+      "question": "Do jakiego wieku dziecko może jechać rowerem po chodniku pod opieką dorosłego?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W dokumentach nie ma informacji o maksymalnym wieku dziecka, które może jechać rowerem po chodniku pod opieką dorosłego. Dokumenty precyzują ograniczenia dotyczące jazdy hulajnogami elektrycznymi i urządzeniami transportu osobistego (do 13 lat w strefie zamieszkania), ale nie zawierają danych o wieku dla rowerów jadących po chodnikach [3, 4].",
+      "expected": "Dziecko w wieku do 10 lat kierujące rowerem pod opieką osoby dorosłej jest w świetle przepisów traktowane jako pieszy i może poruszać się po chodniku wraz z opiekunem.",
+      "citations": [],
+      "latency_s": 6.33,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3786,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s23",
+      "question": "W jakich sytuacjach dorosły rowerzysta może zgodnie z przepisami jechać po chodniku?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Dorosły rowerzysta może jechać po chodniku wyłącznie w wyjątkowych sytuacjach, gdy opiekuje się osobą w wieku do lat 10 kierującą rowerem [2].",
+      "expected": "Dorosły rowerzysta może jechać po chodniku, gdy: 1) opiekuje się dzieckiem do lat 10 na rowerze, 2) szerokość chodnika wynosi co najmniej 2 m, brak drogi dla rowerów, a na jezdni dozwolony jest ruch ponad 50 km/h, 3) panują trudne warunki pogodowe zagrażające bezpieczeństwu (śnieg, silny wiatr, ulewa, gołoledź, gęsta mgła).",
+      "citations": [
+        2
+      ],
+      "latency_s": 5.82,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p45"
+      ],
+      "ctx_chars": 3174,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s24",
+      "question": "Jaka jest maksymalna prędkość hulajnogi elektrycznej na drodze dla rowerów lub jezdni?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Zgodnie z podanym kontekstem, hulajnoga elektryczna musi być napędzana pomocniczym silnikiem o znamionowej mocy ciągłej nie większej niż 250 W, przy czym jego moc wyjściowa spada do zera po przekroczeniu prędkości 25 km/h [2]. Co do obowiązku korzystania z drogi dla rowerów lub jezdni, przepisy określają warunki, w których kierujący hulajnogą elektryczną może korzystać z jezdni (np. gdy brak drogi dla rowerów i pieszych oraz prędkość ruchu pojazdów nie przekracza 30 km/h) [1], ale kontekst nie zawiera informacji o maksymalnej dozwolonej prędkości jazdy po drodze dla rowerów czy jezdni w ogóle.",
+      "expected": "Dopuszczalna prędkość hulajnogi elektrycznej i urządzenia transportu osobistego (UTO) wynosi 20 km/h.",
+      "citations": [
+        1,
+        2
+      ],
+      "latency_s": 7.3100000000000005,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p10",
+        "prawo_o_ruchu_drogowym.pdf#p46"
+      ],
+      "ctx_chars": 3800,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s25",
+      "question": "Jak należy jechać hulajnogą elektryczną po chodniku?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Kierujący hulajnogą elektryczną jest obowiązany korzystać z drogi dla pieszych, gdy brakuje drogi dla rowerów, drogi dla pieszych i rowerów oraz pasa ruchu dla rowerów [1]. Korzystanie z drogi dla pieszych jest dozwolone wyjątkowo, jeśli droga ta jest usytuowana wzdłuż jezdni, po której ruch pojazdów jest dozwolony z prędkością większą niż 30 km/h [2]. W takim przypadku kierujący musi zachować szczególną ostrożność i ustępować pierwszeństwo pieszemu [4].",
+      "expected": "Jadąc hulajnogą elektryczną po drodze dla pieszych (chodniku), kierujący jest obowiązany jechać z prędkością zbliżoną do prędkości pieszego, zachować szczególną ostrożność i ustępować pierwszeństwa pieszemu.",
+      "citations": [
+        1,
+        2,
+        4
+      ],
+      "latency_s": 6.88,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p10",
+        "prawo_o_ruchu_drogowym.pdf#p44",
+        "prawo_o_ruchu_drogowym.pdf#p46"
+      ],
+      "ctx_chars": 3800,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.2
+    },
+    {
+      "id": "s26",
+      "question": "Kiedy hulajnogą elektryczną można jechać jezdnią, a kiedy chodnikiem?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Hulajnogą elektryczną można korzystać z drogi dla pieszych wyjątkowo, gdy droga ta jest usytuowana wzdłuż jezdni, po której ruch pojazdów jest dozwolony z prędkością większą niż 30 km/h, i brakuje drogi dla rowerów, drogi dla pieszych i rowerów oraz pasa ruchu dla rowerów [2]. W pozostałych przypadkach kierujący hulajnogą elektryczną jest obowiązany korzystać z jezdni, po której ruch pojazdów jest dozwolony z prędkością nie większą niż 30 km/h, w przypadku gdy brakuje drogi dla rowerów, drogi dla pieszych i rowerów oraz pasa ruchu dla rowerów [2].",
+      "expected": "Hulajnogą elektryczną kierujący powinien korzystać z drogi dla rowerów; z jezdni korzysta wtedy, gdy brakuje drogi dla rowerów, a dopuszczalna prędkość na jezdni jest nie większa niż 30 km/h; z chodnika korzysta wyjątkowo, gdy brakuje drogi dla rowerów, a na jezdni dozwolony jest ruch powyżej 30 km/h.",
+      "citations": [
+        2
+      ],
+      "latency_s": 6.91,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p10"
+      ],
+      "ctx_chars": 3800,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s27",
+      "question": "Czy na hulajnodze elektrycznej można przewozić pasażera albo bagaż?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Nie, kierujący hulajnogą elektryczną nie może przewożyć innej osoby ani ładunku. Zgodnie z przepisami, przewóz innych osób, zwierząt lub ładunków jest zabroniony [2].",
+      "expected": "Kierującemu hulajnogą elektryczną zabrania się przewożenia innych osób, zwierząt i przedmiotów oraz ciągnięcia lub holowania innych pojazdów.",
+      "citations": [
+        2
+      ],
+      "latency_s": 5.93,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p46"
+      ],
+      "ctx_chars": 3849,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s28",
+      "question": "Jaki odstęp boczny trzeba zachować, wyprzedzając rowerzystę lub osobę na hulajnodze?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o wymaganym odstępie bocznym przy wyprzedzaniu rowerzysty lub osoby na hulajnodze.",
+      "expected": "Podczas wyprzedzania roweru, wózka rowerowego, motoroweru, motocykla, hulajnogi elektrycznej lub UTO kierujący pojazdem jest obowiązany zachować odstęp nie mniejszy niż 1 metr.",
+      "citations": [],
+      "latency_s": 5.68,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3659,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s29",
+      "question": "Jakie uprawnienia są potrzebne osobie w wieku 10-18 lat, żeby jeździć hulajnogą elektryczną?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Na podstawie dostarczonego kontekstu nie ma informacji o wymaganiach dotyczących uprawnienia do kierowania hulajnogą elektryczną dla osób w wieku 10–18 lat. Dokumenty zawierają przepisy dotyczące wieku, opieki i zabronionych czynności, ale nie określają konkretnego typu uprawnień (np. dowodu), który musiałby posiadać osoba w tym przedziale wiekowym [2].",
+      "expected": "Prawo o ruchu drogowym nie określa wymaganych uprawnień (np. karty rowerowej) do kierowania hulajnogą elektryczną – reguluje to ustawa o kierujących pojazdami, której nie ma w bazie dokumentów. Z Prawa o ruchu drogowym wynika natomiast, że zabrania się dopuszczania dziecka w wieku do 13 lat do kierowania hulajnogą elektryczną na drodze; w strefie zamieszkania dziecko do 13 lat może nią kierować wyłącznie pod opieką osoby dorosłej.",
+      "citations": [
+        2
+      ],
+      "latency_s": 6.16,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p46"
+      ],
+      "ctx_chars": 3849,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s30",
+      "question": "Gdzie można zostawić hulajnogę elektryczną na chodniku i ile miejsca trzeba zostawić pieszym?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Hulajnoga elektryczna może zostać pozostawiona na drodze dla pieszych tylko w miejscu wyznaczonym odpowiednimi znakami drogowymi [2]. W przypadku braku takiego miejsca, dopuszcza się postój jak najbliżej zewnętrznej krawędzi drogi dla pieszych najbardziej oddalonej od jezdni oraz równolegle do tej krawędzi, przy zachowaniu warunków określonych w przepisach dotyczących pierwszeństwa [2]. Dokumenty nie zawierają informacji o konkretnym wymiarze miejsca, który należy zostawić pieszym [2].",
+      "expected": "Hulajnogę elektryczną można pozostawić na chodniku w miejscu do tego przeznaczonym, a w razie jego braku - jak najbliżej zewnętrznej krawędzi chodnika najbardziej oddalonej od jezdni, równolegle do tej krawędzi, pod warunkiem że szerokość chodnika pozostawionego dla pieszych wynosi co najmniej 1,5 m.",
+      "citations": [
+        2
+      ],
+      "latency_s": 6.63,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p57"
+      ],
+      "ctx_chars": 3784,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s31",
+      "question": "W jakiej odległości od przejścia dla pieszych nie wolno zatrzymywać ani parkować samochodu?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Zgodnie z podanym kontekstem, w odległości mniejszej niż 10 metrów przed lub za przejściem dla pieszych (na drodze dwukierunkowej o dwóch pasach ruchu) nie wolno zatrzymywać pojazdu [2]. W przypadku przejazdu kolejowego lub tramwajowego oraz skrzyżowania, zakaz dotyczy również odległości mniejszej niż 10 metrów od tych miejsc [2].",
+      "expected": "Zabrania się zatrzymania pojazdu na przejściu dla pieszych oraz w odległości mniejszej niż 10 metrów przed tym przejściem (a na drodze dwukierunkowej o dwóch pasach ruchu także 10 m za nim).",
+      "citations": [
+        2
+      ],
+      "latency_s": 6.460000000000001,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_punktow.pdf#p13"
+      ],
+      "ctx_chars": 3680,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s32",
+      "question": "Jak daleko od skrzyżowania trzeba zaparkować, żeby nie złamać zakazu zatrzymywania?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Zgodnie z przepisami, w miejscu skrzyżowania dopuszcza się zatrzymanie pojazdu tylko w odległości większej niż 10 metrów od przejazdu lub skrzyżowania [5].",
+      "expected": "Zabrania się zatrzymania pojazdu na skrzyżowaniu oraz w odległości mniejszej niż 10 metrów od skrzyżowania.",
+      "citations": [
+        5
+      ],
+      "latency_s": 5.65,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p10"
+      ],
+      "ctx_chars": 3347,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s33",
+      "question": "Ile miejsca na chodniku trzeba zostawić pieszym, jeśli parkuję na nim samochód?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o ilości miejsca, którą należy zostawić pieszym przy parkowaniu samochodu na chodniku. Dokumenty zawierają przepisy dotyczące zakazu parkowania rowerów i hulajnóg elektrycznych na chodnikach w miejscach wyznaczonych znakami [5], ale nie regulują kwestii parkowania samochodów ani wymiaru bezpiecznej strefy dla pieszych przy nich.",
+      "expected": "Szerokość chodnika pozostawionego dla pieszych musi wynosić co najmniej 1,5 metra, a zaparkowany pojazd nie może utrudniać im ruchu.",
+      "citations": [
+        5
+      ],
+      "latency_s": 6.27,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p57"
+      ],
+      "ctx_chars": 3066,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.2
+    },
+    {
+      "id": "s34",
+      "question": "Jakie maksymalne DMC może mieć samochód zaparkowany na chodniku?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Samochód o dopuszczalnej masie całkowitej (DMC) nieprzekraczającej 2,5 t może być w całości umieszczony na chodniku, pod warunkiem że: nadanym odcinku jezdni nie obowiązuje zakaz zatrzymania lub postoju; szerokość chodnika jest nie mniejsza niż 1,5 m i nie utrudni ruchu pieszych; oraz pojazd umieszczony przednią osią na drodze dla pieszych nie tamuje ruchu pojazdów na jezdni [1].",
+      "expected": "Na chodniku (drodze dla pieszych) dopuszczalne jest zatrzymanie lub postój pojazdu samochodowego o dopuszczalnej masie całkowitej (DMC) nieprzekraczającej 2,5 tony.",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.68,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p57"
+      ],
+      "ctx_chars": 3789,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s35",
+      "question": "Czy można zaparkować samochód wszystkimi czterema kołami na chodniku? Jeśli tak, to kiedy?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o możliwości parkowania samochodu z czterema kołami na chodniku ani warunkach, przy których byłoby to dozwolone.",
+      "expected": "Postój całym pojazdem na chodniku przy krawędzi jezdni jest dozwolony tylko w miejscu oznaczonym odpowiednimi znakami drogowymi (przy zachowaniu limitu DMC do 2,5 t i 1,5 m dla pieszych).",
+      "citations": [],
+      "latency_s": 5.75,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3756,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s36",
+      "question": "Gdzie można zostawić samochód na postoju w strefie zamieszkania?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W strefie zamieszkania pojazd można zostawić wyłącznie na wyznaczonych do tego celu miejscach. Zabrania się postoju w innych miejscach, takich jak miejsca utrudniające wjazd/wyjazd, dostęp do innego pojazdu lub przed i za przejazdem kolejowym [1].",
+      "expected": "W strefie zamieszkania postój pojazdu jest dozwolony wyłącznie w miejscach wyznaczonych w tym celu.",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.04,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p58"
+      ],
+      "ctx_chars": 3219,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s37",
+      "question": "Jak długo można stać na osiedlu z włączonym silnikiem?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o tym, jak długo można stać na osiedlu z włączonym silnikiem.",
+      "expected": "Na obszarze zabudowanym zabrania się postoju pojazdu z pracującym silnikiem powyżej 1 minuty.",
+      "citations": [],
+      "latency_s": 5.61,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 2981,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s38",
+      "question": "Ile metrów od przystanku bez zatoczki trzeba zostawić samochód, żeby nie naruszyć zakazu zatrzymywania?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o wymaganej odległości w metrach od przystanku bez zatoczki do pozostawienia samochodu, aby nie naruszyć zakazu zatrzymywania.",
+      "expected": "Zabrania się zatrzymania pojazdu w odległości mniejszej niż 15 metrów od słupka lub tablicy oznaczającej przystanek, a na przystanku z zatoką - na całej jej długości.",
+      "citations": [],
+      "latency_s": 5.92,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3698,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s39",
+      "question": "W jakiej odległości od przejazdu kolejowego lub tramwajowego nie wolno zatrzymywać samochodu?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Nie wolno zatrzymywać pojazdu na przejeździe kolejowym lub tramwajowym oraz w odległości mniejszej niż 10 metrów od przejazdu lub skrzyżowania [2].",
+      "expected": "Zabrania się zatrzymania pojazdu na przejeździe kolejowym lub tramwajowym oraz w odległości mniejszej niż 10 metrów od przejazdu.",
+      "citations": [
+        2
+      ],
+      "latency_s": 5.63,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p10"
+      ],
+      "ctx_chars": 3590,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s40",
+      "question": "Jaka jest różnica między „zatrzymaniem” a „postojem” według Prawa o ruchu drogowym?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Według Prawa o ruchu drogowym, kluczowa różnica polega na czasie trwania oraz przyczynie unieruchomienia pojazdu. Zatrzymanie to unieruchomienie wynikające z warunków lub przepisów ruchu drogowego, które trwa nie dłużej niż 1 minuta [2]. Postój natomiast to unieruchomienie niewynikające z tych warunków lub przepisów, trwające dłużej niż 1 minuta [2].",
+      "expected": "'Zatrzymanie' to unieruchomienie pojazdu niewynikające z warunków lub przepisów ruchu drogowego trwające nie dłużej niż 1 minutę (oraz każde unieruchomienie wynikające z tych warunków), natomiast 'postój' to unieruchomienie niewynikające z warunków ruchu trwające dłużej niż 1 minutę.",
+      "citations": [
+        2
+      ],
+      "latency_s": 6.33,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p6"
+      ],
+      "ctx_chars": 3141,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s41",
+      "question": "Czy można zatrzymać samochód na pasie rozdzielającym jezdnie albo na powierzchni wyłączonej z ruchu?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji dotyczącej możliwości zatrzymania samochodu na pasie rozdzielającym jezdnie ani na powierzchni wyłączonej z ruchu.",
+      "expected": "Nie, zabrania się zatrzymania pojazdu na pasie między jezdniami oraz na drodze dla rowerów, pasie ruchu dla rowerów i w śluzie dla rowerów.",
+      "citations": [],
+      "latency_s": 5.68,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3601,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s42",
+      "question": "Gdzie nie wolno parkować, żeby nie blokować wjazdu do bramy, garażu lub na parking?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Nie wolno parkować w miejscu utrudniającym wjazd lub wyjazd, w szczególności do i z bramy, garażu, parkingu lub wnęki postojowej [1].",
+      "expected": "Zabrania się postoju pojazdu w miejscu utrudniającym wjazd lub wyjazd, w szczególności do i z bramy, garażu, parkingu lub wnęki postojowej, a także w miejscu utrudniającym dostęp do innego prawidłowo zaparkowanego pojazdu.",
+      "citations": [
+        1
+      ],
+      "latency_s": 5.78,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p58"
+      ],
+      "ctx_chars": 3594,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s43",
+      "question": "Jak działa jazda na suwak, gdy w korku kończy się pas ruchu?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o zasadach działania jazdy na suwak w sytuacji, gdy kończy się pas ruchu w korku.",
+      "expected": "W warunkach znacznego zmniejszenia prędkości (korka) kierowca jadący pasem, który ma kontynuację, jest obowiązany bezpośrednio przed miejscem zwężenia umożliwić jednemu pojazdowi z kończącego się pasa (lub po jednym z lewej i prawej strony, jeśli kończą się dwa sąsiednie pasy) zmianę pasa ruchu.",
+      "citations": [],
+      "latency_s": 5.4,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3725,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s44",
+      "question": "Jak ustawić samochód w korku, żeby prawidłowo utworzyć korytarz życia na drodze dwu- lub trzypasmowej?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o tym, jak ustawić samochód w korku, aby utworzyć korytarz życia.",
+      "expected": "Kierujący na lewym skrajnym pasie ruchu muszą zjechać jak najbliżej lewej krawędzi pasa, a kierujący na wszystkich pozostałych pasach ruchu - jak najbliżej prawej krawędzi swoich pasów.",
+      "citations": [],
+      "latency_s": 5.53,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3282,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s45",
+      "question": "Kiedy można legalnie wyprzedzać z prawej strony?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Legalne wyprzedzanie z prawej strony jest dopuszczalne w następujących sytuacjach:\n\n1. Na jezdni jednokierunkowej [2].\n2. Na jezdni dwukierunkowej, jeśli co najmniej dwa pasy ruchu w obszarze zabudowanym lub trzy poza nim są przeznaczone do jazdy w tym samym kierunku [2].\n3. Gdy pojazd sygnalizuje zamiar skręcenia w lewo (z wyjątkiem sytuacji, gdy kierujący nie wjeżdża na część jezdni przeznaczoną do ruchu przeciwnego) [4].\n4. W miejscach dopuszczających wyprzedzanie z prawej strony określonych w przepisach dotyczących zakrętów i skrzyżowań, pod warunkiem zachowania bezpieczeństwa i nie wjeżdżania na ruch przeciwny [3].\n\nWażne zastrzeżenia:\n- Wyprzedzanie pojazdu uprzywilejowanego na obszarze zabudowanym jest zabronione [2].\n- Kierujący rowerem może wyprzedzać inne pojazdy powoli jadące z ich prawej strony [2].\n- Wyprzedzanie z prawej strony na autostradzie i drodze ekspresowej przez pojazdy kategorii N2 lub N3 jest zabronione, chyba że przepisy art. 4 ust. 1 lit. b rozporządzenia 2018/858 lub załącznik nr 2 do ustawy stanowią inaczej [2].",
+      "expected": "Wyprzedzanie z prawej strony jest dozwolone na odcinku drogi z wyznaczonymi pasami ruchu: na jezdni jednokierunkowej oraz na jezdni dwukierunkowej, jeżeli co najmniej dwa pasy ruchu na obszarze zabudowanym lub trzy pasy poza obszarem zabudowanym przeznaczone są do jazdy w tym samym kierunku.",
+      "citations": [
+        2,
+        3,
+        4
+      ],
+      "latency_s": 9.32,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p36",
+        "prawo_o_ruchu_drogowym.pdf#p37"
+      ],
+      "ctx_chars": 3614,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s46",
+      "question": "Na jakich skrzyżowaniach przepisy pozwalają wyprzedzać?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Przepisy pozwalają na wyprzedzanie na skrzyżowaniu, z wyjątkiem skrzyżowania o ruchu okrężnym lub na którym ruch jest kierowany [1].",
+      "expected": "Wyprzedzanie na skrzyżowaniu jest dozwolone wyłącznie na skrzyżowaniu o ruchu okrężnym (rondzie) lub na skrzyżowaniu, na którym ruch jest kierowany (np. sygnalizacją świetlną lub przez policjanta).",
+      "citations": [
+        1
+      ],
+      "latency_s": 5.77,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p37"
+      ],
+      "ctx_chars": 3261,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s47",
+      "question": "W jakich miejscach nie wolno zawracać?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o miejscach, w których nie wolno zawracać.",
+      "expected": "Zabrania się zawracania w tunelu, na moście, wiadukcie, na drogach jednokierunkowych, na autostradzie oraz na drodze ekspresowej (z wyjątkiem skrzyżowań lub miejsc do tego przeznaczonych na ekspresówce), a także w warunkach, w których mogłoby to zagrozić bezpieczeństwu ruchu.",
+      "citations": [],
+      "latency_s": 5.3100000000000005,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 2495,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s48",
+      "question": "Czy można holować zepsute auto na autostradzie, a jeśli tak, to kto i dokąd może je odholować?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Dokumenty nie zawierają informacji o tym, kto i dokąd może odholować zepsute auto na autostradzie. [1, 3]",
+      "expected": "Na autostradzie holowanie jest zabronione z wyjątkiem holowania przez pojazdy przeznaczone do tego celu (pomoc drogowa) do najbliższego wyjazdu lub miejsca obsługi podróżnych (MOP).",
+      "citations": [
+        1,
+        3
+      ],
+      "latency_s": 5.640000000000001,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p59"
+      ],
+      "ctx_chars": 3325,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s49",
+      "question": "Z jaką prędkością można holować samochód w terenie zabudowanym i poza nim?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Prędkość holowania pojazdu silnikowego w terenie zabudowanym wynosi 30 km/h, a poza obszarem zabudowanym – 60 km/h [1].",
+      "expected": "Prędkość pojazdu holującego nie może przekraczać 30 km/h na obszarze zabudowanym i 60 km/h poza tym obszarem.",
+      "citations": [
+        1
+      ],
+      "latency_s": 5.800000000000001,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p42"
+      ],
+      "ctx_chars": 3626,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s50",
+      "question": "Jaka powinna być odległość między pojazdami podczas holowania na lince i na połączeniu sztywnym?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W dokumentach nie ma informacji o wymaganej odległości między pojazdami podczas holowania na linie.",
+      "expected": "Odległość między pojazdami podczas holowania nie może być większa niż 3 m przy połączeniu sztywnym, a od 4 m do 6 m przy połączeniu giętkim (oznakowanym biało-czerwonymi pasami lub chorągiewką).",
+      "citations": [],
+      "latency_s": 5.57,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3664,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s51",
+      "question": "Gdzie i w jakiej odległości od zepsutego auta trzeba ustawić trójkąt ostrzegawczy na autostradzie, poza miastem i w mieście?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Na autostradzie lub drodze ekspresowej trójkąt odblaskowy należy umieścić w odległości 100 m za pojazdem [1]. Na pozostałych drogach poza obszarem zabudowanym (miasto) – również w odległości 100 m, jeśli pojazd nie jest widoczny z dostatecznej odległości [1]; na obszarze zabudowanym (miasto) trójkąt umieszcza się w odległości 30–50 m za pojazdem [2].",
+      "expected": "Na autostradzie lub drodze ekspresowej trójkąt umieszcza się w odległości 100 m za pojazdem; na pozostałych drogach poza obszarem zabudowanym w odległości 30-50 m za pojazdem; na obszarze zabudowanym - za pojazdem lub na nim, na wysokości nie większej niż 1 m.",
+      "citations": [
+        1,
+        2
+      ],
+      "latency_s": 6.619999999999999,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p59"
+      ],
+      "ctx_chars": 2970,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s52",
+      "question": "Przy jakiej widoczności można włączyć tylne światła przeciwmgielne?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Tylne światła przeciwmgielne mogą być używane, gdy zmniejszona przejrzystość powietrza ogranicza widoczność na odległość mniejszą niż 50 metrów [2].",
+      "expected": "Tylnych świateł przeciwmgłowych kierujący może używać wyłącznie wtedy, gdy zmniejszona przejrzystość powietrza ogranicza widoczność na odległość mniejszą niż 50 metrów (w razie poprawy widoczności jest obowiązany niezwłocznie je wyłączyć).",
+      "citations": [
+        2
+      ],
+      "latency_s": 5.72,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p41"
+      ],
+      "ctx_chars": 2604,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s53",
+      "question": "Kiedy można używać przednich świateł przeciwmgłowych, jeśli nie ma mgły?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Zgodnie z przepisami, przednie światła przeciwmgłowe mogą być używane w warunkach normalnej przejrzystości powietrza (czyli bez mgły) wyłącznie na drodze krętej oznaczonej odpowiednimi znakami drogowymi. W takim przypadku są dozwolone od zmierzchu do świtu [4].",
+      "expected": "Przednich świateł przeciwmgłowych można używać w warunkach zmniejszonej przejrzystości powietrza (mgła, opady), a także od zmierzchu do świtu w warunkach normalnej przejrzystości powietrza na drodze krętej oznaczonej odpowiednimi znakami drogowymi.",
+      "citations": [
+        4
+      ],
+      "latency_s": 5.79,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p61"
+      ],
+      "ctx_chars": 3393,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.25
+    },
+    {
+      "id": "s54",
+      "question": "Poniżej jakiego wzrostu dziecko trzeba przewozić w foteliku lub innym urządzeniu przytrzymującym?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Dziecko należy przewożyć w foteliku lub innym urządzeniu przytrzymującym, jeśli ma co najmniej 135 cm wzrostu. W takim przypadku dziecko może być przewożone na tylnym siedzeniu pojazdu za pomocą pasów bezpieczeństwa, gdy nie jest możliwe zapewnienie fotelika zgodnego z wymaganiami technicznymi ze względu na masę i wzrost dziecka [1].",
+      "expected": "Obowiązek przewożenia w foteliku bezpieczeństwa lub innym urządzeniu przytrzymującym dotyczy dzieci mających mniej niż 150 cm wzrostu.",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.3100000000000005,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p5"
+      ],
+      "ctx_chars": 3499,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s55",
+      "question": "Kiedy dziecko niższe niż 150 cm może jechać na tylnej kanapie bez fotelika?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Dziecko niższe niż 150 cm może jechać na tylnej kanapie bez fotelika, jeśli ma co najmniej 135 cm wzrostu i jest przytrzymywane za pomocą pasów bezpieczeństwa. Ta sytuacja dopuszczalna jest w przypadku, gdy ze względu na masę i wzrost dziecka nie jest możliwe zapewnienie fotelika bezpieczeństwa lub innego urządzenia przytrzymującego dla dzieci zgodnego z wymaganymi warunkami [2].",
+      "expected": "Zezwala się na przewożenie na tylnym siedzeniu dziecka mającego co najmniej 135 cm wzrostu w pasach bezpieczeństwa bez fotelika, jeżeli ze względu na masę i wzrost dziecka nie jest możliwe zapewnienie fotelika, lub trzeciego dziecka w wieku co najmniej 3 lat na tylnej kanapie, gdy dwoje pozostałych dzieci jedzie w fotelikach i nie ma miejsca na trzeci fotelik.",
+      "citations": [
+        2
+      ],
+      "latency_s": 6.52,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p53"
+      ],
+      "ctx_chars": 3756,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s56",
+      "question": "Kiedy można przewozić dziecko w foteliku ustawionym tyłem do kierunku jazdy na przednim siedzeniu?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Zgodnie z podanym kontekstem, przewóz dziecka w foteliku ustawionym tyłem do kierunku jazdy na przednim siedzeniu pojazdu wyposażonego w aktywną poduszkę powietrzną jest zabroniony i karany grzywną 300 zł [1]. Dokumenty nie zawierają informacji o sytuacjach, w których taki przewóz byłby dopuszczalny.",
+      "expected": "Dziecko w foteliku tyłem do kierunku jazdy można przewozić na przednim siedzeniu wyłącznie wtedy, gdy poduszka powietrzna dla pasażera jest dezaktywowana (wyłączona).",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.2,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p5"
+      ],
+      "ctx_chars": 3486,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s57",
+      "question": "Za jakie wykroczenia policja może zatrzymać prawo jazdy na 3 miesiące?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o zatrzymaniu prawa jazdy na okres 3 miesięcy.",
+      "expected": "Policjant zatrzymuje prawo jazdy w przypadku przekroczenia dopuszczalnej prędkości o więcej niż 50 km/h na obszarze zabudowanym lub na drodze jednojezdniowej dwukierunkowej poza obszarem zabudowanym oraz w przypadku przewożenia osób w liczbie przekraczającej liczbę miejsc określoną w dowodzie rejestracyjnym. (Okres zatrzymania – 3 miesiące – wynika z ustawy o kierujących pojazdami, której nie ma w bazie dokumentów.)",
+      "citations": [],
+      "latency_s": 5.48,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3823,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s58",
+      "question": "Co grozi kierowcy, który prowadzi samochód mimo zatrzymanego prawa jazdy?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o karach (np. grzywnie, areszt) dla kierowcy prowadzącego pojazd mimo zatrzymanego prawa jazdy. Dokumenty opisują jedynie sytuację i warunki zatrzymania prawa jazdy przez policjanta [1], [2], [4].",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [
+        1,
+        2,
+        4
+      ],
+      "latency_s": 5.98,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": false,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p293",
+        "prawo_o_ruchu_drogowym.pdf#p296",
+        "prawo_o_ruchu_drogowym.pdf#p300"
+      ],
+      "ctx_chars": 3159
+    },
+    {
+      "id": "s59",
+      "question": "Ile punktów karnych może mieć początkujący kierowca, a ile osoba z dłuższym stażem?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o różnicy w liczbie punktów karnych dla początkujących kierowców i osób z dłuższym stażem. Dokumenty określają tylko ogólną liczbę punktów za dane naruszenie, niezależnie od stażu kierowcy [5].",
+      "expected": "Limit punktów karnych wynosi 20 punktów w okresie 1 roku od dnia wydania po raz pierwszy prawa jazdy oraz 24 punkty dla kierowców posiadających uprawnienia dłużej niż rok.",
+      "citations": [
+        5
+      ],
+      "latency_s": 5.93,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_punktow.pdf#p7"
+      ],
+      "ctx_chars": 2642,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s60",
+      "question": "Kto nie musi zapinać pasów bezpieczeństwa w samochodzie?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Zgodnie z podanym kontekstem, przepis o obowiązkowym korzystaniu z pasów bezpieczeństwa nie stosuje się do motocykli fabrycznie wyposażonych w pasy bezpieczeństwa [1]. Nie ma jednak informacji w dostarczonych dokumentach dotyczącej wyłączenia obowiązku zapinania pasów w samochodzie (pojazdach kategorii M1, N1, N2, N3).",
+      "expected": "Obowiązek korzystania z pasów bezpieczeństwa nie dotyczy m.in. osoby mającej zaświadczenie lekarskie o przeciwwskazaniu, kobiety o widocznej ciąży, instruktora lub egzaminatora podczas szkolenia lub egzaminowania oraz taksówkarza podczas przewożenia pasażera.",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.1899999999999995,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p54"
+      ],
+      "ctx_chars": 3315,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s61",
+      "question": "Jaka jest różnica między znakami B-35 („zakaz postoju”) i B-36 („zakaz zatrzymywania się”)?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Główna różnica polega na dopuszczalnym czasie unieruchomienia pojazdu. Znak B-35 zakazuje postoju, ale pozwala na krótki czas unieruchomienia (dłuższy niż jedna minuta), jeśli jest to wskazane napisem na znaku lub tabliczce [2]. Znak B-36 zakazuje zatrzymywania się w ogóle, bez możliwości dopuszczenia czasu unieruchomienia [2]. Dodatkowo znak B-35 dotyczy również kolumn pieszych oraz jeźdźców i poganiaczy, co nie jest wskazane dla B-36 [2].",
+      "expected": "Znak B-35 oznacza 'zakaz postoju' (zabrania unieruchomienia pojazdu niewynikającego z warunków ruchu na dłużej niż 1 minutę), natomiast B-36 oznacza 'zakaz zatrzymywania się' (zabrania jakiegokolwiek unieruchomienia pojazdu).",
+      "citations": [
+        2
+      ],
+      "latency_s": 6.949999999999999,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "znaki_i_sygnaly_drogowe.pdf#p10"
+      ],
+      "ctx_chars": 3721,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s62",
+      "question": "Co oznacza zielona strzałka na sygnalizatorze S-2 i co trzeba zrobić przed skrętem?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Zielona strzałka na sygnalizatorze S-2 oznacza, że dozwolone jest skręcanie w kierunku wskazanym strzałką w najbliższą jezdnię na skrzyżowaniu [1]. Przed wykonaniem skrętu kierujący musi zatrzymać się przed sygnalizatorem i nie spowodować utrudnienia ruchu innym jego uczestnikom [1].",
+      "expected": "Sygnał czerwony wraz z zieloną strzałką na sygnalizatorze S-2 oznacza warunkowy skręt w kierunku wskazanym strzałką; kierujący musi bezwzględnie zatrzymać się przed sygnalizatorem i upewnić się, że manewr nie spowoduje utrudnienia ruchu innym uczestnikom (zwłaszcza pieszym i rowerzystom).",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.4,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "znaki_i_sygnaly_drogowe.pdf#p25"
+      ],
+      "ctx_chars": 3754,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s63",
+      "question": "Czym różni się sygnalizator S-3 od zielonej strzałki S-2?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Sygnalizator S-3 (a jego odpowiednik dla rowerzystów S-3a) nadaje sygnały świetlne, które dotyczą kierujących jadących w kierunkach wskazanych strzałkami i oznaczają brak kolizji z innymi uczestnikami ruchu [1]. Z kolei sygnalizator S-2 nadaje sygnał zielonej strzałki, który oznacza dozwolone skręcanie w kierunku wskazanym strzałką w najbliższą jezdnię na skrzyżowaniu [3].",
+      "expected": "Sygnał zielony nadawany przez sygnalizator kierunkowy S-3 oznacza, że podczas jazdy we wskazanym kierunku nie występuje kolizja z innymi uczestnikami ruchu (bezkolizyjny przejazd bez obowiązku zatrzymania), natomiast zielona strzałka S-2 przy czerwonym świetle wymaga uprzedniego zatrzymania i ustąpienia pierwszeństwa.",
+      "citations": [
+        1,
+        3
+      ],
+      "latency_s": 6.78,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "znaki_i_sygnaly_drogowe.pdf#p25"
+      ],
+      "ctx_chars": 3192,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s64",
+      "question": "Czy znak B-36 obowiązuje również na chodniku, czy tylko na jezdni?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Tak, znak B-36 „zakaz zatrzymywania się",
+      "expected": "Zakaz wyrażony znakiem B-35 lub B-36 dotyczy tej strony drogi, po której znak się znajduje - obejmuje więc zarówno jezdnię, jak i chodnik oraz pobocze (chyba że tabliczki pod znakiem lub wyznaczone miejsca postojowe stanowią inaczej).",
+      "citations": [],
+      "latency_s": 5.46,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3802,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s65",
+      "question": "Do kiedy obowiązuje ograniczenie prędkości B-33, jeśli nie ma znaku, który je odwołuje?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Ograniczenie prędkości wyrażone znakiem B-33 obowiązuje do miejsca umieszczenia znaku D-40 oznaczającego początek strefy zamieszkania lub znaku B-33/B-43 wprowadzającego inną dopuszczalną prędkość [1]. Jeśli nie ma takiego znaku odwołującego, obowiązuje ono do najbliższego skrzyżowania, z wyjątkiem skrzyżowań na drogach dwujezdniowych, gdzie wlot drogi poprzecznej znajduje się tylko z lewej strony i nie ma połączenia z prawą jezdnią [2].",
+      "expected": "Zakaz wyrażony znakiem B-33 obowiązuje do najbliższego skrzyżowania lub do znaku zmieniającego dopuszczalną prędkość, a także do początku lub końca obszaru zabudowanego (D-42, D-43) albo strefy zamieszkania (D-40, D-41).",
+      "citations": [
+        1,
+        2
+      ],
+      "latency_s": 6.82,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "znaki_i_sygnaly_drogowe.pdf#p10"
+      ],
+      "ctx_chars": 3710,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s66",
+      "question": "Co oznacza podwójna linia ciągła P-4 i czy wolno na nią najechać?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Znak P-4 „linia podwójna ciągła",
+      "expected": "Znak poziomy P-4 'linia podwójna ciągła' rozdziela pasy ruchu o kierunkach przeciwnych i oznacza zakaz przejeżdżania przez tę linię oraz najeżdżania na nią.",
+      "citations": [],
+      "latency_s": 5.29,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3759,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s67",
+      "question": "Jaka jest różnica między znakiem C-5 (nakaz jazdy prosto) a D-3 (droga jednokierunkowa)?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Na podstawie dostarczonego kontekstu nie ma informacji o znaku C-5 ani jego definicji jako „nakaz jazdy prosto",
+      "expected": "Znak C-5 to znak nakazu ('nakaz jazdy prosto' zobowiązujący do jazdy w tym kierunku na najbliższym skrzyżowaniu), natomiast znak D-3 to znak informacyjny oznaczający początek lub kontynuację drogi jednokierunkowej.",
+      "citations": [],
+      "latency_s": 5.55,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3688,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s68",
+      "question": "Co powinienem zrobić, gdy sygnalizator miga na żółto?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Gdy sygnalizator miga na żółto, należy zatrzymać pojazd przed linią zatrzymania lub, w jej braku, przed jezdnią (jeśli sygnalizator jest nad jezdnią) oraz zachować szczególną ostrożność [1]. Sygnał ten ostrzega o niebezpieczeństwie lub utrudnieniu ruchu i oznacza jednocześnie, że za chwilę zapali się sygnał w kształcie kreski poziomej [2].",
+      "expected": "Sygnał żółty migający ostrzega o występującym niebezpieczeństwie lub utrudnieniu ruchu oraz nakazuje zachowanie szczególnej ostrożności (sygnalizacja świetlna jest wtedy wyłączona z regulacji pierwszeństwa, obowiązują znaki drogowe).",
+      "citations": [
+        1,
+        2
+      ],
+      "latency_s": 6.46,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "znaki_i_sygnaly_drogowe.pdf#p26"
+      ],
+      "ctx_chars": 2826,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s69",
+      "question": "Gdzie dokładnie trzeba zatrzymać się przed znakiem STOP (B-20)?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Zatrzymanie powinno nastąpić w wyznaczonym w tym celu miejscu. W razie braku takiego miejsca, kierowca musi zatrzymać się w takim miejscu, w którym upewni się, że nie utrudni ruchu na drodze z pierwszeństwem [1].",
+      "expected": "Zatrzymanie przed znakiem B-20 powinno nastąpić przed linią bezwzględnego zatrzymania P-12, a w razie jej braku - bezpośrednio przed skrzyżowaniem w takim miejscu, w którym kierujący może upewnić się, że nie utrudni ruchu na drodze z pierwszeństwem.",
+      "citations": [
+        1
+      ],
+      "latency_s": 5.82,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "znaki_i_sygnaly_drogowe.pdf#p8"
+      ],
+      "ctx_chars": 3203,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s70",
+      "question": "Czym różni się znak D-42 oznaczający obszar zabudowany od zielonej tablicy z nazwą miejscowości E-17a?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Znak D-42 „obszar zabudowany",
+      "expected": "Znak D-42 oznacza wjazd w 'obszar zabudowany' (wprowadzający m.in. limit prędkości 50 km/h), natomiast zielona tablica E-17a informuje wyłącznie o wjeździe do miejscowości i sama w sobie nie zmienia dopuszczalnej prędkości.",
+      "citations": [],
+      "latency_s": 5.52,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3273,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s71",
+      "question": "Co oznacza znak D-40 i jakie zasady obowiązują w strefie zamieszkania?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Znak D-40 informuje o wjeździe do strefy zamieszkania [1]. W tej strefie obowiązuje powolna jazda, a urządzenia wymuszające ją mogą nie być oznakowane znakami ostrzegawczymi [1].",
+      "expected": "Znak D-40 oznacza wjazd do 'strefy zamieszkania', w której piesi mają pierwszeństwo i mogą korzystać z całej szerokości drogi, prędkość jest ograniczona do 20 km/h, a parkować wolno tylko w wyznaczonych miejscach.",
+      "citations": [
+        1
+      ],
+      "latency_s": 5.779999999999999,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "znaki_i_sygnaly_drogowe.pdf#p16"
+      ],
+      "ctx_chars": 3553,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s72",
+      "question": "Jaka jest różnica między znakami B-1 („zakaz ruchu w obu kierunkach”) i B-2 („zakaz wjazdu”)?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Znak B-1 oznacza zakaz ruchu na drodze pojazdów, kolumn pieszych oraz jeźdźców i poganiaczy [1]. Znak B-2 oznacza zakaz wjazdu pojazdów na drogę lub jezdnię od strony jego umieszczenia, przy czym zakaz dotyczy również kolumn pieszych oraz jeźdźców i poganiaczy [1].",
+      "expected": "Znak B-1 (biała tarcza z czerwoną obwódką) oznacza 'zakaz ruchu w obu kierunkach', natomiast znak B-2 (czerwona tarcza z białym poziomym paskiem) oznacza 'zakaz wjazdu' na drogę od strony umieszczenia znaku.",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.29,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "znaki_i_sygnaly_drogowe.pdf#p7"
+      ],
+      "ctx_chars": 3725,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s73",
+      "question": "Co oznacza znak B-25 i czy mimo niego można wyprzedzać niektóre pojazdy?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Znak B-25 „zakaz wyprzedzania",
+      "expected": "Znak B-25 oznacza 'zakaz wyprzedzania' przez kierujących pojazdami silnikowymi wielośladowymi; dopuszcza jednak wyprzedzanie pojazdów jednośladowych (np. rowerów, motorowerów, motocykli bez wózka bocznego).",
+      "citations": [],
+      "latency_s": 5.27,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 2624,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s74",
+      "question": "Co oznacza żółta, zygzakowata linia P-17 przy przystanku?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Żółta, zygzakowata linia oznaczająca znak P-17 wyznacza na jezdni miejsce przystanku pojazdów określonych w § 51 i oznacza, że zakaz zatrzymywania się innych pojazdów na przystanku obowiązuje na całej długości linii [1].",
+      "expected": "Znak poziomy P-17 'linia przystankowa' wyznacza na jezdni miejsce przeznaczone na przystanek autobusowy lub trolejbusowy i oznacza zakaz zatrzymywania się innych pojazdów na całej długości linii.",
+      "citations": [
+        1,
+        2
+      ],
+      "latency_s": 5.93,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "znaki_i_sygnaly_drogowe.pdf#p24",
+        "znaki_i_sygnaly_drogowe.pdf#p39"
+      ],
+      "ctx_chars": 3010,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s75",
+      "question": "Jak odczytać sygnały policjanta kierującego ruchem - co oznacza, gdy stoi przodem, tyłem lub bokiem?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Sygnały dźwiękowe lub wibracyjne nadawane przez urządzenia umieszczone na drodze informują osoby o upośledzonym wzroku i słuchu o stanie ruchu dla pieszych [4].",
+      "expected": "Gdy osoba kierująca ruchem jest zwrócona przodem lub tyłem do nadjeżdżających pojazdów, oznacza to zakaz wjazdu na skrzyżowanie (odpowiednik sygnału czerwonego), natomiast zwrócenie się bokiem oznacza zezwolenie na wjazd (odpowiednik sygnału zielonego).",
+      "citations": [
+        4
+      ],
+      "latency_s": 5.77,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "znaki_i_sygnaly_drogowe.pdf#p28"
+      ],
+      "ctx_chars": 3728,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s76",
+      "question": "Jaki mandat grozi za przekroczenie prędkości o maksymalnie 10 km/h?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Za przekroczenie dopuszczalnej prędkości o maksymalnie 10 km/h (czyli w zakresie od 0 do 10 km/h) grozi mandat w wysokości 50 zł [5].",
+      "expected": "Za przekroczenie dopuszczalnej prędkości do 10 km/h mandat wynosi 50 zł.",
+      "citations": [
+        5
+      ],
+      "latency_s": 5.78,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p6"
+      ],
+      "ctx_chars": 3334,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.25
+    },
+    {
+      "id": "s77",
+      "question": "Jaki mandat dostanę za przekroczenie prędkości o 15 km/h?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W dokumentach nie ma informacji o wysokości mandatu za konkretne przekroczenie prędkości o 15 km/h. Dokumenty zawierają taryfikator punktów [1] oraz taryfikator mandatów dla konkretnych przedziałów prędkości, ale nie podają kwoty mandatu dla pojedynczego przekroczenia w zakresie od 11 do 15 km/h [3].",
+      "expected": "Za przekroczenie dopuszczalnej prędkości w przedziale od 11 do 15 km/h mandat wynosi 100 zł.",
+      "citations": [
+        1,
+        3
+      ],
+      "latency_s": 6.28,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p6",
+        "taryfikator_punktow.pdf#p10"
+      ],
+      "ctx_chars": 3293,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s78",
+      "question": "Ile wynosi mandat za jazdę o 20 km/h za szybko?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W dokumentach nie ma informacji o wysokości mandatu za jazdę o 20 km/h za szybko.",
+      "expected": "Za przekroczenie dopuszczalnej prędkości w przedziale od 16 do 20 km/h mandat wynosi 200 zł.",
+      "citations": [],
+      "latency_s": 5.51,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3598,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s79",
+      "question": "Jaki mandat grozi za przekroczenie prędkości o 25 km/h?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Za przekroczenie dopuszczalnej prędkości o 25 km/h (w przedziale od 21 do 25 km/h) grozi mandat w wysokości 300 zł [5].",
+      "expected": "Za przekroczenie dopuszczalnej prędkości w przedziale od 21 do 25 km/h mandat wynosi 300 zł.",
+      "citations": [
+        5
+      ],
+      "latency_s": 5.65,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p6"
+      ],
+      "ctx_chars": 3334,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s80",
+      "question": "Ile wynosi mandat za przekroczenie prędkości o 28 km/h?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o wysokości mandatu za przekroczenie prędkości o dokładnie 28 km/h. Dokument zawiera taryfikator mandatów dla konkretnych przedziałów prędkości, ale nie precyzuje wartości dla pojedynczego przyrostu w zakresie [4].",
+      "expected": "Za przekroczenie dopuszczalnej prędkości w przedziale od 26 do 30 km/h mandat wynosi 400 zł.",
+      "citations": [
+        4
+      ],
+      "latency_s": 5.6899999999999995,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p6"
+      ],
+      "ctx_chars": 3264,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.25
+    },
+    {
+      "id": "s81",
+      "question": "Jaki mandat grozi za przekroczenie prędkości o 35 km/h, jeśli to pierwsze takie wykroczenie?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o wysokości mandatu ani liczbie punktów za konkretne przekroczenie prędkości wynoszące 35 km/h. Dokumenty zawierają taryfikatory dla innych zakresów prędkości (np. 41–50 km/h, 51–60 km/h) oraz zasady obliczania punktów w zależności od kategorii wykroczenia, ale nie podają danych dla przypadku przekroczenia o dokładnie 35 km/h [1], [2], [3].",
+      "expected": "Za przekroczenie dopuszczalnej prędkości w przedziale od 31 do 40 km/h mandat wynosi 800 zł (a w warunkach recydywy 1600 zł).",
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "latency_s": 6.49,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p6",
+        "taryfikator_punktow.pdf#p10"
+      ],
+      "ctx_chars": 3264,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s82",
+      "question": "Ile wynosi mandat za przekroczenie prędkości o 45 km/h bez recydywy?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o wysokości mandatu za przekroczenie prędkości o 45 km/h. Dokument [3] wskazuje kwoty mandatów dla konkretnych przedziałów prędkości, ale 45 km/h nie znajduje się w żadnym z nich (najbliższe to 41–50 km/h i 51–60 km/h). Informacje o recydywie również nie są zawarte w dostarczonych fragmentach.",
+      "expected": "Za przekroczenie dopuszczalnej prędkości w przedziale od 41 do 50 km/h mandat wynosi 1000 zł (a w warunkach recydywy 2000 zł).",
+      "citations": [
+        3
+      ],
+      "latency_s": 6.529999999999999,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p6"
+      ],
+      "ctx_chars": 3328,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s83",
+      "question": "Jaki mandat grozi za przekroczenie prędkości o ponad 70 km/h?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Za przekroczenie dopuszczalnej prędkości o więcej niż 70 km/h (kategoria E 01) przewidziany jest mandat w wysokości od 2000 do 4000 zł [2].",
+      "expected": "Za przekroczenie dopuszczalnej prędkości o 71 km/h i więcej mandat wynosi 2500 zł (a w warunkach recydywy 5000 zł).",
+      "citations": [
+        2
+      ],
+      "latency_s": 5.9,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p6"
+      ],
+      "ctx_chars": 3256,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s84",
+      "question": "Ile wynosi mandat za jazdę bez zapiętych pasów?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W dokumentach nie ma informacji o wysokości mandatu za jazdę bez zapiętych pasów. Zostały podane kwoty kar za inne naruszenia przepisów, w tym brak wymaganej liczby pojazdów pilotujących (3000 zł [2]), brak wyposażenia lub oznakowania pojazdu pilotującego (2000 zł [2]), brak wymaganego szkolenia dla pilotów (2000 zł [2]) oraz przejazdy przez mosty/wiadukty bez zezwolenia lub niezgodnie z warunkami (od 5000 zł do 6000 zł [5]). W kontekście pasów bezpieczeństwa podano jedynie, że w pojazdach kategorii M1, N1, N2 i N3 kierowca musi poinformować o obowiązku korzystania z pasów osoby przewożone lub użyć znaku informacyjnego [4], ale nie jest to oparte na konkretnej kwocie mandatu.",
+      "expected": "Za niekorzystanie z pasów bezpieczeństwa podczas jazdy kierujący otrzymuje mandat w wysokości 100 zł.",
+      "citations": [
+        2,
+        4,
+        5
+      ],
+      "latency_s": 7.779999999999999,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p305",
+        "prawo_o_ruchu_drogowym.pdf#p306",
+        "prawo_o_ruchu_drogowym.pdf#p52"
+      ],
+      "ctx_chars": 3730,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s85",
+      "question": "Jaka kara grozi za parkowanie na miejscu dla osób z niepełnosprawnością bez uprawnień, a jaka za użycie cudzej karty parkingowej?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o karach grzywnowych ani innych sankcjach administracyjnych grożących za parkowanie bez uprawnień lub za użycie cudzej karty parkingowej. Dokument zawiera wyłącznie przepisy dotyczące warunków wydawania, umieszczania i ważności kart parkingowych [1, 2, 3, 4, 5].",
+      "expected": "Za niestosowanie się do znaków wyznaczających miejsce dla osoby niepełnosprawnej mandat wynosi 800 zł, natomiast za bezprawne posługiwanie się kartą parkingową przy tym wykroczeniu mandat wynosi 1200 zł.",
+      "citations": [],
+      "latency_s": 6.19,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3788,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s86",
+      "question": "Jaki mandat grozi za jazdę bez wymaganych świateł w dzień, a jaki w nocy?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Zgodnie z podanym kontekstem, mandat za jazdę bez wymaganych świateł zależy od pory dnia i warunków drogowych:\n\n1. **Jazda bez świateł w dzień (od zmierzchu do świtu):** Mandat wynosi 300 zł [3].\n2. **Jazda bez świateł w nocy (od świtu do zmierzchu):** Mandat wynosi 100 zł [2], chyba że pojazd nie posiada wymaganych świateł mijania, drogowych lub do jazdy dziennej – wtedy mandat wynosi 100 zł [2].\n\nWarto również pamiętać, że w tunelu bez świateł grozi mandat 200 zł [2] oraz za niewłaściwe sygnalizowanie postoju (np. brak świateł) w warunkach niedostatecznej widoczności – od 150 do 300 zł [2].",
+      "expected": "Za jazdę bez wymaganych świateł od świtu do zmierzchu mandat wynosi 100 zł, a od zmierzchu do świtu - 300 zł.",
+      "citations": [
+        2,
+        3
+      ],
+      "latency_s": 7.6,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p11"
+      ],
+      "ctx_chars": 3429,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "s87",
+      "question": "Jaki mandat grozi za postój w terenie zabudowanym z włączonym silnikiem dłużej niż minutę?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Zgodnie z podanym kontekstem, za pozostawienie pracującego silnika podczas postoju na obszarze zabudowanym grozi mandat o wysokości od 100 do 300 zł [5]. Dokument precyzuje, że wyjątek stanowi pojazd wykonujący czynności na drodze [5]. W podanym tekście nie ma informacji określającej konkretny czas trwania postępu (np. „dłużej niż minuta",
+      "expected": "Za postój pojazdu z pracującym silnikiem na obszarze zabudowanym mandat wynosi 100 zł (a za nadmierną emisję spalin lub hałas do 300 zł).",
+      "citations": [
+        5
+      ],
+      "latency_s": 6.38,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p12"
+      ],
+      "ctx_chars": 3022,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.2
+    },
+    {
+      "id": "s88",
+      "question": "Ile punktów karnych można dostać za spowodowanie kolizji?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o liczbie punktów karnych przypisanych za samo „spowodowanie kolizji\". Dokumenty zawierają tabele punktowe dla konkretnych czynów (np. wyprzedzanie wielu pojazdów, nieszczęśliwy wypadek z obrażeniami), ale nie definiują kategorii „spowodowanie kolizji",
+      "expected": "Za naruszenie przepisów powodujące zagrożenie bezpieczeństwa w ruchu drogowym (kolizję) przypisuje się 10 punktów karnych (lub 12 pkt w określonych przypadkach).",
+      "citations": [],
+      "latency_s": 6.24,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 2864,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s89",
+      "question": "Ile punktów karnych grozi za najechanie na podwójną linię ciągłą P-4?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Najechanie na podwójną linię ciągłą P-4 grozi 200 punktami karnymi [4].",
+      "expected": "Za niestosowanie się do znaku P-4 'linia podwójna ciągła' kierujący otrzymuje 5 punktów karnych.",
+      "citations": [
+        4
+      ],
+      "latency_s": 5.85,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p16"
+      ],
+      "ctx_chars": 3835,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.2
+    },
+    {
+      "id": "s90",
+      "question": "Ile punktów karnych dostaje się za przekroczenie prędkości o ponad 70 km/h?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Za przekroczenie dopuszczalnej prędkości o więcej niż 70 km/h (kategoria E 01) przypisuje się 15 punktów [1].",
+      "expected": "Za przekroczenie dopuszczalnej prędkości o więcej niż 70 km/h kierujący otrzymuje maksymalną liczbę 15 punktów karnych.",
+      "citations": [
+        1
+      ],
+      "latency_s": 5.67,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_punktow.pdf#p10"
+      ],
+      "ctx_chars": 3256,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s91",
+      "question": "Jaki mandat i ile punktów grozi za wyprzedzanie na przejściu dla pieszych?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za wyprzedzanie pojazdu na przejściu dla pieszych, na którym ruch nie jest kierowany, lub bezpośrednio przed tym przejściem, grozi mandat w wysokości 1500 zł lub 3000 zł oraz odebranie 15 punktów. [2] [4]",
+      "expected": "Wyprzedzanie na przejściu dla pieszych i bezpośrednio przed nim jest zabronione (z wyjątkiem przejść o ruchu kierowanym) i grozi mandatem 1500 zł (3000 zł w warunkach recydywy) oraz 15 punktami karnymi.",
+      "citations": [
+        2,
+        4
+      ],
+      "latency_s": 6.0600000000000005,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p4",
+        "taryfikator_punktow.pdf#p8"
+      ],
+      "ctx_chars": 3751,
+      "recall@1": 0.0,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.6666666666666666,
+      "mrr": 0.5
+    },
+    {
+      "id": "s92",
+      "question": "Jaka kara grozi za ominięcie samochodu, który zatrzymał się przed pasami, żeby przepuścić pieszego?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Zgodnie z podanym kontekstem, omijanie pojazdu, który jechał w tym samym kierunku i zatrzymał się dla ustąpienia pierwszeństwa pieszemu, jest naruszeniem zakazu jazdy wzdłuż po chodniku lub przejściu dla pieszych. Karą za to czyn jest mandat od 50 do 100 zł [1].",
+      "expected": "Ominięcie pojazdu, który jechał w tym samym kierunku, lecz zatrzymał się w celu ustąpienia pierwszeństwa pieszemu, jest zabronione i grozi mandatem 1500 zł (3000 zł w recydywie) oraz 15 punktami karnymi.",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.1899999999999995,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p4"
+      ],
+      "ctx_chars": 3093,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.6666666666666666,
+      "recall@5": 0.6666666666666666,
+      "mrr": 1.0
+    },
+    {
+      "id": "s93",
+      "question": "Jaki mandat i ile punktów grozi za nieustąpienie pierwszeństwa pieszemu wchodzącemu na przejście?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za nieustąpienie pierwszeństwa pieszemu wchodzącemu na przejście grozi mandat od 50 do 500 zł oraz od 1 do 3 punktów. \n\nW przypadku kierującego pojazdem innym niż mechaniczny, mandat wynosi od 50 do 500 zł, a liczba punktów to 1 lub 2 [3]. W przypadku kierującego pojazdem mechanicznym, mandat wynosi od 1500 do 3000 zł, a liczba punktów to 1 lub 2 [2].",
+      "expected": "Pieszy wchodzący na przejście ma pierwszeństwo przed pojazdem. Za nieustąpienie mu pierwszeństwa grozi mandat 1500 zł (3000 zł w recydywie) oraz 15 punktów karnych.",
+      "citations": [
+        2,
+        3
+      ],
+      "latency_s": 6.75,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p4"
+      ],
+      "ctx_chars": 3279,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.3333333333333333,
+      "mrr": 1.0
+    },
+    {
+      "id": "s94",
+      "question": "Jechałem 105 km/h tam, gdzie obowiązuje ograniczenie do 50 km/h. Jaki mandat i punkty mi grożą i czy stracę prawo jazdy?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Na podstawie dostarczonego kontekstu nie ma informacji o wysokości mandatu ani liczbie punktów za przekroczenie prędkości do 105 km/h w strefie ograniczenia 50 km/h. Dokumenty zawierają taryfikator punktowy tylko dla konkretnych wykroczeń (np. zakaz zawracania, nieuleganie pojazdom uprzywilejowanym), ale nie podają danych dotyczących przekroczenia prędkości [3]. W kontekście również nie ma informacji o utracie prawa jazdy za takie wykroczenie; strata punkty jest określana w przypadku przekroczenia 20 punktów w roku od wydania pierwszego prawa jazdy lub 24 punktów w okresie 5 lat [4], ale brak danych o liczbie punktów przypisanych do konkretnego przekroczenia prędkości. W dokumentach nie ma tej informacji.",
+      "expected": "Przekroczenie prędkości o 55 km/h (przedział 51–60 km/h) skutkuje mandatem 1500 zł (3000 zł w recydywie) i 13 punktami karnymi. Ponieważ przekroczenie wynosi ponad 50 km/h na obszarze zabudowanym, policjant zatrzyma też prawo jazdy.",
+      "citations": [
+        3,
+        4
+      ],
+      "latency_s": 7.46,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p297",
+        "taryfikator_punktow.pdf#p10"
+      ],
+      "ctx_chars": 2879,
+      "recall@1": 0.0,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.3333333333333333,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s95",
+      "question": "Dostałem mandat za przekroczenie prędkości o 40 km/h pół roku temu, a teraz złapano mnie na +35 km/h. Ile zapłacę i ile dostanę punktów?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Na podstawie dostarczonego kontekstu nie ma informacji o wysokości kary za przekroczenie prędkości ani o liczbie punktów przypisanych konkretnemu przekroczeniu o 40 km/h. Dokumenty zawierają jedynie tabelę z przykładowymi naruszeniami i ich kosztami, ale brak w niej danych dotyczących Twojej sytuacji [5].",
+      "expected": "Ponowne przekroczenie prędkości o ponad 30 km/h w ciągu 2 lat oznacza recydywę drogową (podwójna stawka grzywny). Za przekroczenie o 35 km/h (przedział 31-40 km/h) zamiast 800 zł mandat wyniesie 1600 zł, a na konto trafi 9 punktów karnych.",
+      "citations": [
+        5
+      ],
+      "latency_s": 6.0600000000000005,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_punktow.pdf#p10"
+      ],
+      "ctx_chars": 3206,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.5,
+      "mrr": 0.2
+    },
+    {
+      "id": "s96",
+      "question": "Jaki mandat i ile punktów grozi za trzymanie telefonu w ręku podczas prowadzenia auta?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za trzymanie telefonu wymagającego trzymania słuchawki lub mikrofonu w ręku grozi mandat karny oraz odjęcie 3 punktów. Informacja ta znajduje się w art. 80l ust. 1 pkt 8, który wymienia naruszenia podlegające karze.",
+      "expected": "Korzystanie podczas jazdy z telefonu wymagające trzymania słuchawki lub mikrofonu w ręku jest zabronione i skutkuje mandatem w wysokości 500 zł oraz 12 punktami karnymi.",
+      "citations": [
+        5
+      ],
+      "latency_s": 6.01,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p192"
+      ],
+      "ctx_chars": 3460,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s97",
+      "question": "Jaka kara grozi za jazdę na zderzaku na autostradzie - mandat i punkty?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o karze (mandacie) ani liczbie punktów za jazdę na zderzaku na autostradzie. Dokumenty zawierają taryfikator punktowy dla naruszeń zakazu zawracania [4], ale nie odnoszą się do jazdy na zderzaku.",
+      "expected": "Za niezachowanie wymaganego minimalnego odstępu za poprzedzającym pojazdem na autostradzie lub drodze ekspresowej (połowa prędkości w metrach) grozi mandat od 300 do 500 zł oraz 5 punktów karnych.",
+      "citations": [
+        4
+      ],
+      "latency_s": 6.0600000000000005,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_punktow.pdf#p10"
+      ],
+      "ctx_chars": 3323,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s98",
+      "question": "Jaki mandat i ile punktów grozi za niezatrzymanie się przed znakiem STOP?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o wysokości mandatu ani liczbie punktów za niezatrzymanie się przed znakiem STOP.",
+      "expected": "Znak B-20 nakazuje bezwzględne zatrzymanie pojazdu przed wjazdem na skrzyżowanie. Za niezastosowanie się do znaku B-20 grozi mandat 300 zł oraz 8 punktów karnych.",
+      "citations": [],
+      "latency_s": 5.34,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3210,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s99",
+      "question": "Jaki mandat i ile punktów grozi za przejechanie skrzyżowania na czerwonym świetle?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Dokumenty nie zawierają informacji o wysokości mandatu ani liczbie punktów za przejechanie skrzyżowania na czerwonym świetle. Znajdują się one w kontekście dotyczącym przejazdów kolejowych [3].",
+      "expected": "Za niezastosowanie się do sygnałów świetlnych przez kierującego pojazdem i wjazd za sygnalizator, kiedy jest to zabronione, grozi mandat 500 zł oraz 15 punktów karnych.",
+      "citations": [
+        3
+      ],
+      "latency_s": 5.83,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p7"
+      ],
+      "ctx_chars": 3400,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s100",
+      "question": "Jaka kara grozi za wjazd na przejazd kolejowy, gdy szlabany już opadają albo świeci się czerwone światło?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za wjazd na przejazd kolejowy przy sygnale czerwonym (lub czerwonym migającym) grozi kara finansowa w wysokości od 2000 do 4000 punktów. Taka kara przewidziana jest dla każdego kierowcy, niezależnie od tego, czy jest to kolumna pieszych, czy inny pojazd [1].",
+      "expected": "Za naruszenie zakazu objeżdżania opuszczonych zapór lub półzapór, wjazdu na przejazd, jeśli opuszczanie ich zostało rozpoczęte, lub wjazdu przy sygnale czerwonym grozi mandat 2000 zł (4000 zł w recydywie) oraz 15 punktów karnych.",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.16,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_punktow.pdf#p12"
+      ],
+      "ctx_chars": 2866,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.6666666666666666,
+      "recall@5": 0.6666666666666666,
+      "mrr": 1.0
+    },
+    {
+      "id": "s101",
+      "question": "Jaki mandat i ile punktów grozi za wjazd pod zakaz wjazdu B-2, np. pod prąd na ulicę jednokierunkową?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o mandacie ani liczbie punktach ukaranych za wjazd pod znak B-2 (np. pod prąd). Dokumenty zawierają jedynie listę oznak drogowych i odniesienia do przepisów, ale nie określają konkretnych sankcji karnych dla poszczególnych znaków [1, 2, 3, 4, 5].",
+      "expected": "Znak B-2 „zakaz wjazdu” oznacza zakaz wjazdu pojazdów na drogę lub jezdnię od strony jego umieszczenia. Za niestosowanie się do niego przypisuje się 8 punktów karnych (kod C 06). Taryfikator mandatów nie przewiduje dla znaku B-2 osobnej stawki.",
+      "citations": [],
+      "latency_s": 6.32,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3388,
+      "recall@1": 0.0,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s102",
+      "question": "Jaki mandat i ile punktów grozi za wyprzedzanie mimo znaku B-25?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za wyprzedzanie pojazdu mimo znaku zakazu (B-25) grozi mandat w wysokości od 60 do 100 zł oraz odebranie 3 punktów z prawa jazdy. W dokumentach nie ma informacji o konkretnym liczbie punktów, ale podany jest zakres kwoty mandatu.",
+      "expected": "Za naruszenie zakazu wyprzedzania określonego znakiem B-25 kierującemu grozi mandat 1000 zł (2000 zł w warunkach recydywy) oraz 15 punktów karnych.",
+      "citations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "latency_s": 6.38,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p16",
+        "taryfikator_punktow.pdf#p11",
+        "znaki_i_sygnaly_drogowe.pdf#p31",
+        "znaki_i_sygnaly_drogowe.pdf#p9"
+      ],
+      "ctx_chars": 3796,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.6666666666666666,
+      "recall@5": 0.6666666666666666,
+      "mrr": 1.0
+    },
+    {
+      "id": "s103",
+      "question": "Jaka kara grozi za nieutworzenie korytarza życia albo jazdę nim za karetką?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o karze za nieutworzenie korytarza życia ani za jazdę nim za karetką.",
+      "expected": "Za naruszenie obowiązku utworzenia korytarza życia lub nieuprawnione korzystanie z drogi przejazdu dla pojazdów ratunkowych grozi mandat od 500 do 2500 zł oraz 8 punktów karnych.",
+      "citations": [],
+      "latency_s": 5.58,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3082,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s104",
+      "question": "Jaki mandat i ile punktów grozi za zatrzymanie się za znakiem B-36?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o wysokości mandatu ani liczbie punktów w systemie punktowym grzywny za zatrzymanie się za znakiem B-36. Dokument zawiera jedynie definicję tego znaku jako zakazu zatrzymywania się [5] oraz wyjątki od jego obowiązywania, ale nie opisuje sankcji prawnych.",
+      "expected": "Znak B-36 zabrania każdego zatrzymania pojazdu. Za niestosowanie się do znaku B-36 grozi mandat 100 zł oraz 1 punkt karny.",
+      "citations": [
+        5
+      ],
+      "latency_s": 6.279999999999999,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "znaki_i_sygnaly_drogowe.pdf#p10"
+      ],
+      "ctx_chars": 3721,
+      "recall@1": 0.0,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.3333333333333333,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s105",
+      "question": "Jaki mandat i ile punktów grozi za przewożenie dziecka bez wymaganego fotelika?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Zgodnie z podanym kontekstem, za przewożenie dziecka w wieku poniżej 3 lat w pojeździe (kategorie M1, N1, N2, N3) niewyposażonym w wymaganą ochronę (fotelik lub pasy bezpieczeństwa), grozi mandat o wysokości 300 zł oraz odebranie 6 punktów z prawa jazdy [5].",
+      "expected": "Dziecko poniżej 150 cm wzrostu musi być przewożone w foteliku. Za naruszenie tego obowiązku grozi mandat 300 zł oraz 5 punktów karnych (przy jednym dziecku; do 10-15 pkt przy większej liczbie dzieci).",
+      "citations": [
+        5
+      ],
+      "latency_s": 6.18,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p5"
+      ],
+      "ctx_chars": 3486,
+      "recall@1": 0.0,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.3333333333333333,
+      "mrr": 0.5
+    },
+    {
+      "id": "s106",
+      "question": "Jaki mandat i ile punktów grozi za jazdę samochodem wzdłuż chodnika lub przez przejście dla pieszych?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o mandacie ani liczbie punktów za jazdę samochodem wzdłuż chodnika lub przez przejście dla pieszych. Dokumenty zawierają informacje dotyczące pędzenia zwierząt, wchodzenia na jeźdnię pieszymi oraz naruszeń dotyczących ruchu rowerzystów i osób poruszających się z pomocą urządzeń wspomagających [2, 3, 4, 5], ale nie odnoszą się do sytuacji opisanej w pytaniu.",
+      "expected": "Za jazdę wzdłuż po drodze dla pieszych (chodniku) lub przejściu dla pieszych kierującemu pojazdem mechanicznym grozi mandat 1500 zł (3000 zł w recydywie) oraz 8 punktów karnych.",
+      "citations": [],
+      "latency_s": 6.5,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3501,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s107",
+      "question": "Jaki mandat i ile punktów grozi za zakrywanie tablic rejestracyjnych, np. żeby uniknąć zdjęcia z fotoradaru?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Zakrywanie tablic rejestracyjnych jest zabronione przez art. 60 ust. 1 pkt 2 prawa o ruchu drogowym [1]. Za to czynienie podlega karze pieniężnej w wysokości 3000 zł, co wynika z przepisów dotyczących wykroczeń przeciwko pojazdom i ich oznaczaniu [4]. W podanym kontekście nie ma informacji o liczbie punktów karnych przypisanych do tego wykroczenia ani o konkretnych przepisach określających system punktowy dla tej czynności [3].",
+      "expected": "Zakrywanie tablic rejestracyjnych lub ozdabianie ich w sposób ograniczający czytelność jest zabronione i grozi mandatem 500 zł oraz 8 punktami karnymi.",
+      "citations": [
+        1,
+        3,
+        4
+      ],
+      "latency_s": 6.7,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p314",
+        "prawo_o_ruchu_drogowym.pdf#p68",
+        "taryfikator_punktow.pdf#p13"
+      ],
+      "ctx_chars": 3595,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.6666666666666666,
+      "recall@5": 0.6666666666666666,
+      "mrr": 1.0
+    },
+    {
+      "id": "s108",
+      "question": "Jaka kara grozi za wjazd na skrzyżowanie, gdy korek uniemożliwia zjechanie z niego?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za wjazd na skrzyżowanie, gdy nie ma miejsca do kontynuowania jazdy (co obejmuje sytuację korku), grozi kara grzywny od 400 do 800 zł. Naruszenie to zakazuje art. 97 pkt 1 p.r.d., a w przypadku pojazdów wielośladowych również art. 25 ust. 4 pkt 1 p.r.d. [3].",
+      "expected": "Za wjazd na skrzyżowanie, jeśli na skrzyżowaniu lub za nim nie ma miejsca do kontynuowania jazdy, grozi mandat 300 zł oraz 4 punkty karne.",
+      "citations": [
+        3
+      ],
+      "latency_s": 6.43,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p58"
+      ],
+      "ctx_chars": 3321,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.6666666666666666,
+      "recall@5": 0.6666666666666666,
+      "mrr": 1.0
+    },
+    {
+      "id": "s109",
+      "question": "Jaki mandat i ile punktów grozi za wyprzedzanie na przejeździe kolejowym lub tuż przed nim?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za wyprzedzanie pojazdu na przejeździe kolejowym lub bezpośrednio przed nim grozi mandat w wysokości 1000 zł oraz odjęcie 2 punktów z dowodu rejestracyjnego. Przepisem regulującym ten zabron jest art. 28 ust. 3 pkt 3 [1].",
+      "expected": "Zabrania się wyprzedzania pojazdu na przejeździe kolejowym i bezpośrednio przed nim; za to wykroczenie grozi mandat 1000 zł (2000 zł w recydywie) oraz 10 punktów karnych.",
+      "citations": [
+        1,
+        3,
+        4
+      ],
+      "latency_s": 6.02,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p40",
+        "taryfikator_mandatow.pdf#p7",
+        "taryfikator_punktow.pdf#p11"
+      ],
+      "ctx_chars": 3525,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.6666666666666666,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s110",
+      "question": "Jaki mandat i ile punktów grozi za zawracanie na autostradzie albo drodze ekspresowej?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Zawracanie na autostradzie lub drodze ekspresowej jest wykroczeniem oznaczonym kodem D 04. Grozi mu mandat karny oraz przypisanie **12 punktów** do dowodu rejestracyjnego [1].",
+      "expected": "Zawracanie na autostradzie i drodze ekspresowej jest zabronione. Taryfikator mandatów przewiduje za to mandat 2000 zł (pozycja obejmująca też jazdę autostradą lub drogą ekspresową w kierunku przeciwnym), a w ewidencji przypisuje się 12 punktów karnych (kod D 04); 15 punktów dotyczy jazdy autostradą lub drogą ekspresową pod prąd.",
+      "citations": [
+        1
+      ],
+      "latency_s": 5.98,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_punktow.pdf#p10"
+      ],
+      "ctx_chars": 3716,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.3333333333333333,
+      "mrr": 1.0
+    },
+    {
+      "id": "s111",
+      "question": "Jaka kara grozi za wyprzedzanie w terenie zabudowanym pojazdu uprzywilejowanego jadącego na sygnale?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "W dokumentach nie ma informacji o karze za wyprzedzanie pojazdu uprzywilejowanego jadącego na sygnale. Istnieje kara za wyprzedzanie pojazdu uprzywilejowanego na obszarze zabudowanym, ale dotyczy ona pojazdów poruszających się w ruchu normalnym, a nie tych jadących na sygnale [3].",
+      "expected": "Kierującemu zabrania się wyprzedzania pojazdu uprzywilejowanego na obszarze zabudowanym; za naruszenie tego zakazu grozi mandat 1000 zł (2000 zł w recydywie) oraz 10 punktów karnych.",
+      "citations": [
+        3
+      ],
+      "latency_s": 6.140000000000001,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p7"
+      ],
+      "ctx_chars": 3762,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.6666666666666666,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s112",
+      "question": "Jaki mandat i ile punktów grozi za przekroczenie prędkości o 65 km/h poza terenem zabudowanym?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Przekroczenie dopuszczalnej prędkości o 65 km/h poza obszarem zabudowanym (zakładając, że standardowa prędkość dla samochodu osobowego na drodze ekspresowej wynosi 120 km/h [5], co daje faktyczne przekroczenie w zakresie od 41 do 50 km/h) grozi mandatem za naruszenie przepisów dotyczących dopuszczalnej prędkości [3] oraz przyznaniem 11 punktów [3].",
+      "expected": "Za przekroczenie dopuszczalnej prędkości o 61–70 km/h mandat wynosi 2000 zł (4000 zł w recydywie) oraz 14 punktów karnych. Jeżeli działo się to na drodze jednojezdniowej dwukierunkowej poza obszarem zabudowanym, policjant zatrzyma także prawo jazdy (przekroczenie o więcej niż 50 km/h); na innych drogach poza obszarem zabudowanym (np. dwujezdniowych, ekspresowych, autostradach) ten przepis nie ma zastosowania.",
+      "citations": [
+        3,
+        5
+      ],
+      "latency_s": 6.52,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p32",
+        "taryfikator_punktow.pdf#p10"
+      ],
+      "ctx_chars": 3344,
+      "recall@1": 0.0,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.3333333333333333,
+      "mrr": 0.5
+    },
+    {
+      "id": "s113",
+      "question": "Jaka kara grozi za nieustąpienie pierwszeństwa osobie z niepełnosprawnością przechodzącej przez jezdnię i oznaczonej specjalnym znakiem?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Kara za nieustąpienie pierwszeństwa pieszemu, w tym osobie niepełnosprawnej używającej specjalnego znaku, wynosi od 50 do 200 zł [2].",
+      "expected": "Kierujący ma obowiązek zatrzymać pojazd w celu umożliwienia przejścia osobie niepełnosprawnej; za naruszenie tego obowiązku grozi mandat 1500 zł (3000 zł w recydywie) oraz 15 punktów karnych.",
+      "citations": [
+        2
+      ],
+      "latency_s": 5.79,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p4"
+      ],
+      "ctx_chars": 3049,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.6666666666666666,
+      "recall@5": 0.6666666666666666,
+      "mrr": 1.0
+    },
+    {
+      "id": "s114",
+      "question": "Jaki mandat i ile punktów grozi za przyspieszanie, gdy ktoś zaczyna mnie wyprzedzać?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o mandacie ani liczbie punktów za przyspieszanie w celu wyprzedzenia innego pojazdu. Dokumenty zawierają informacje dotyczące innych naruszeń, takich jak zwiększanie prędkości przez kierującego wyprzedzanym pojazdem (art. 24 ust. 6), ale nie odnoszą się do inicjowania wyprzedzania poprzez przyspieszanie [3].",
+      "expected": "Kierującemu pojazdem wyprzedzanym zabrania się zwiększania prędkości w czasie wyprzedzania i bezpośrednio po nim; grozi za to mandat 350 zł oraz 6 punktów karnych.",
+      "citations": [
+        3
+      ],
+      "latency_s": 6.3100000000000005,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p7"
+      ],
+      "ctx_chars": 2981,
+      "recall@1": 0.0,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.6666666666666666,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s115",
+      "question": "Jaki mandat i ile punktów grozi za używanie długich świateł w sposób oślepiający innych kierowców?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o mandacie ani liczbie punktów za używanie długich świateł w sposób oślepiający innych kierowców. Dokumenty zawierają informacje o naruszeniach warunków dopuszczalności używania świateł przeciwmgłowych (np. G 05, G 06) oraz korzystania ze świateł drogowych niezgodnie z przepisami (G 08), ale nie precyzują sankcji za oślepianie innych uczestników ruchu [1].",
+      "expected": "Za korzystanie ze świateł drogowych w sposób niezgodny z przepisami (oślepianie innych kierujących lub kolumny pieszych) grozi mandat 200 zł oraz 4 punkty karne.",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.550000000000001,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_punktow.pdf#p12"
+      ],
+      "ctx_chars": 3005,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.6666666666666666,
+      "mrr": 1.0
+    },
+    {
+      "id": "s116",
+      "question": "Jaka kara grozi za nieustąpienie pierwszeństwa pieszemu podczas cofania?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Kara za nieustąpienie pierwszeństwa pieszemu przy cofaniu pojazdem wynosi od 1500 do 3000 zł [3].",
+      "expected": "Za nieustąpienie pierwszeństwa pieszemu podczas cofania pojazdem grozi mandat 1500 zł (3000 zł w warunkach recydywy) oraz 10 punktów karnych.",
+      "citations": [
+        3
+      ],
+      "latency_s": 5.4399999999999995,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p4"
+      ],
+      "ctx_chars": 2626,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.6666666666666666,
+      "recall@5": 0.6666666666666666,
+      "mrr": 1.0
+    },
+    {
+      "id": "s117",
+      "question": "Jaki mandat i ile punktów grozi za nieustąpienie pierwszeństwa pieszemu w strefie zamieszkania?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za nieustąpienie pierwszeństwa pieszemu przez kierującego pojazdem w strefie zamieszkania grozi mandat od 1500 do 3000 zł oraz 8 punktów w kartce kierowcy [4][5].",
+      "expected": "W strefie zamieszkania pieszy korzysta z całej szerokości drogi i ma pierwszeństwo przed pojazdem; za nieustąpienie mu pierwszeństwa grozi mandat 1500 zł (3000 zł w recydywie) oraz 8 punktów karnych (kod B 10).",
+      "citations": [
+        4,
+        5
+      ],
+      "latency_s": 5.8,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p4"
+      ],
+      "ctx_chars": 2730,
+      "recall@1": 0.25,
+      "recall@3": 0.25,
+      "recall@5": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "s118",
+      "question": "Jaka kara grozi za wjazd na przejazd kolejowy, jeśli po drugiej stronie nie ma miejsca, żeby z niego zjechać?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Kara za wjazd na przejazd kolejowy, gdy po jego drugiej stronie nie ma miejsca do kontynuowania jazdy, to mandat pieniężny w wysokości od 2000 do 4000 zł oraz odebranie 15 punktów z dowodu rejestracyjnego [1][2].",
+      "expected": "Kierującemu zabrania się wjeżdżania na przejazd kolejowy, jeżeli po drugiej stronie nie ma miejsca do kontynuowania jazdy; grozi za to mandat 2000 zł (4000 zł w recydywie) oraz 15 punktów karnych.",
+      "citations": [
+        1,
+        2
+      ],
+      "latency_s": 6.050000000000001,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p7",
+        "taryfikator_punktow.pdf#p12"
+      ],
+      "ctx_chars": 3032,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.6666666666666666,
+      "recall@5": 0.6666666666666666,
+      "mrr": 1.0
+    },
+    {
+      "id": "s119",
+      "question": "Jaki mandat i ile punktów grozi za zawracanie w tunelu lub na moście?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za zawracanie w tunelach, na mostach i wiaduktach grozi mandat karny o wysokości 200 zł oraz przypisanie 15 punktów.",
+      "expected": "Za naruszenie zakazu zawracania w tunelu, na moście, wiadukcie lub drodze jednokierunkowej grozi mandat 200 zł oraz 5 punktów karnych.",
+      "citations": [
+        1,
+        4
+      ],
+      "latency_s": 5.87,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p7",
+        "taryfikator_punktow.pdf#p7"
+      ],
+      "ctx_chars": 3603,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.3333333333333333,
+      "mrr": 1.0
+    },
+    {
+      "id": "s120",
+      "question": "Jaki mandat i ile punktów grozi za przekroczenie prędkości o 22 km/h?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za przekroczenie dopuszczalnej prędkości o 22 km/h (zakres od 21 do 25 km/h) grozi mandat w wysokości 300 zł oraz przypisanie 5 punktów. Informacje te znajdują się w dokumentach [4] i [1].",
+      "expected": "Za przekroczenie dopuszczalnej prędkości od 21 do 25 km/h mandat wynosi 300 zł oraz 5 punktów karnych.",
+      "citations": [
+        1,
+        4
+      ],
+      "latency_s": 6.1,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": true,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_mandatow.pdf#p6",
+        "taryfikator_punktow.pdf#p10"
+      ],
+      "ctx_chars": 3291,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "s121",
+      "question": "Jaki mandat i ile punktów dostanę za przekroczenie prędkości o 42 km/h, jeśli nie ma recydywy?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za przekroczenie dopuszczalnej prędkości o 42 km/h (zakres od 41 do 50 km/h) otrzymasz mandat za wykroczenie oznaczone kodem E 04, co skutkuje przyznaniem **11 punktów** [3]. W przypadku braku recydywy nie ma dodatkowych sankcji w postaci utraty prawa jazdy [4].",
+      "expected": "Za przekroczenie dopuszczalnej prędkości od 41 do 50 km/h mandat wynosi 1000 zł (2000 zł w recydywie) oraz 11 punktów karnych.",
+      "citations": [
+        3,
+        4
+      ],
+      "latency_s": 6.33,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p297",
+        "taryfikator_punktow.pdf#p10"
+      ],
+      "ctx_chars": 2947,
+      "recall@1": 0.0,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 0.5
+    },
+    {
+      "id": "s122",
+      "question": "Jaki mandat i ile punktów grozi za skręt na zielonej strzałce S-2 bez wcześniejszego zatrzymania?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Za skręt na zieloną strzałkę sygnalizatora S-2 bez wcześniejszego zatrzymania grozi mandat za niestosowanie się do sygnałów świetlnych lub znaków nakazujących zatrzymanie pojazdu oraz odebranie 6 punktów. Zgodnie z przepisem, skręt na zieloną strzałkę jest dozwolony pod warunkiem zatrzymania przed sygnalizatorem [1]. Niespełnienie tego obowiązku stanowi przestępstwo określone w § 96 ust. 3 przepisu o ruchu drogowym [4]. W taryfikatorze punktowym za ten czyn (niezatrzymanie pojazdu przed sygnalizatorem S-2 przez kierującego skręcającego) przewidziano odebranie 6 punktów [4].",
+      "expected": "Zielona strzałka S-2 wymaga bezwzględnego zatrzymania pojazdu przed sygnalizatorem; za niezatrzymanie się grozi mandat 500 zł oraz 6 punktów karnych.",
+      "citations": [
+        1,
+        4
+      ],
+      "latency_s": 7.199999999999999,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": true,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "taryfikator_punktow.pdf#p9",
+        "znaki_i_sygnaly_drogowe.pdf#p25"
+      ],
+      "ctx_chars": 3418,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.6666666666666666,
+      "mrr": 1.0
+    },
+    {
+      "id": "s123",
+      "question": "Jaki mandat i ile punktów grozi za wyprzedzanie na skrzyżowaniu bez sygnalizacji, które nie jest rondem?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "Zgodnie z podanym kontekstem, za wyprzedzanie na skrzyżowaniu (z wyjątkiem ronda) bez sygnalizacji grozi mandat oraz 6 punktów. Odpowiedzialność karna określona jest w art. 23 ust. 1 pkt 2 p.r.d. [4].",
+      "expected": "Wyprzedzanie pojazdu silnikowego na skrzyżowaniu o ruchu niekierowanym jest zabronione i grozi mandatem 1000 zł (2000 zł w recydywie) oraz 10 punktami karnymi.",
+      "citations": [
+        4
+      ],
+      "latency_s": 5.96,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": false,
+      "inline_cited": true,
+      "facts_ok": false,
+      "answered": true,
+      "in_scope": true,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p297"
+      ],
+      "ctx_chars": 3438,
+      "recall@1": 0.0,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.3333333333333333,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "s124",
+      "question": "Jaka kara grozi za nieuzasadnioną, zbyt wolną jazdę lewym pasem, która utrudnia ruch?",
+      "tags": [
+        "multi"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o karze za nieuzasadnioną, zbyt wolną jazdę lewym pasem, która utrudnia ruch.",
+      "expected": "Kierujący ma obowiązek jechać prawym pasem (ruch prawostronny) i nie utrudniać ruchu; za tamowanie lub utrudnianie ruchu grozi mandat nie niższy niż 500 zł oraz 8 punktów karnych.",
+      "citations": [],
+      "latency_s": 5.61,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": false,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 2892,
+      "recall@1": 0.0,
+      "recall@3": 0.3333333333333333,
+      "recall@5": 0.3333333333333333,
+      "mrr": 0.5
+    },
+    {
+      "id": "s125",
+      "question": "Jaki mandat i ile punktów grozi za nieustąpienie autobusowi, który w terenie zabudowanym wyjeżdża z przystanku?",
+      "tags": [
+        "easy"
+      ],
+      "answer": "Dokumenty nie zawierają informacji o mandacie ani liczbie punktów za nieustąpienie autobusowi w terenie zabudowanym. W kontekście znajdują się jedynie ogólne informacje o wykroczeniach, taryfach mandatów za inne przestępstwa oraz tabele przypisania punktów za konkretne naruszenia (np. zakaz zawracania), ale brak danych dotyczących sytuacji z autobusem w terenie zabudowanym [1, 2, 3, 4, 5].",
+      "expected": "Na obszarze zabudowanym kierujący, zbliżając się do oznaczonego przystanku autobusowego, jest obowiązany zmniejszyć prędkość, a w razie potrzeby zatrzymać się, aby umożliwić autobusowi włączenie się do ruchu, jeżeli kierujący autobusem sygnalizuje zamiar zmiany pasa ruchu lub wjechania z zatoki na jezdnię. Ani taryfikator mandatów, ani taryfikator punktów nie wymieniają tego naruszenia jako osobnej pozycji.",
+      "citations": [],
+      "latency_s": 6.529999999999999,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": false,
+      "inline_cited": false,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": true,
+      "cited_sources": [],
+      "ctx_chars": 3333,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "s126",
+      "question": "Ile wynosi akcyza przy sprowadzeniu z Niemiec samochodu benzynowego z silnikiem 2,5 l?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji dotyczącej wysokości stawki akcyzy dla samochodów benzynowych o pojemności 2,5 litra sprowadzanych z Niemiec.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.710000000000001,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3219
+    },
+    {
+      "id": "s127",
+      "question": "Jaki olej pasuje do silnika 2.0 Skyactiv-G i co ile kilometrów trzeba go wymieniać?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji dotyczącej oleju pasującego do silnika 2.0 Skyactiv-G ani jego okresu wymiany.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.59,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 2515
+    },
+    {
+      "id": "s128",
+      "question": "Jaki mandat grozi w Niemczech za przekroczenie prędkości o 40 km/h na autostradzie?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o mandatach grzywny w Niemczech. Dokumenty zawierają wyłącznie dane dotyczące przepisów i taryfikator punktów dla polskiego systemu karnego [1, 2, 3, 4, 5].",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.98,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3276
+    },
+    {
+      "id": "s129",
+      "question": "Jakiej składki OC i AC może się spodziewać 22-letni kierowca z Warszawy?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o wysokości składki OC ani AC dla 22-letniego kierowcy z Warszawy [1, 2, 3, 4, 5].",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.609999999999999,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 2574
+    },
+    {
+      "id": "s130",
+      "question": "Co oznacza błąd P0300 odczytany skanerem OBD-II?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji na temat znaczenia błędu P0300 czy jego interpretacji przez skaner OBD-II.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.58,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 2490
+    },
+    {
+      "id": "s131",
+      "question": "Z jakim momentem (w Nm) dokręca się śruby w felgach aluminiowych?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o momencie dokręcania śrub w felgach aluminiowych.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.58,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 2810
+    },
+    {
+      "id": "s132",
+      "question": "Kiedy można odliczyć 100% VAT od paliwa i leasingu samochodu osobowego w jednoosobowej działalności?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o możliwości odliczenia 100% VAT od paliwa ani leasingu samochodu osobowego w jednoosobowej działalności.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.79,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3708
+    },
+    {
+      "id": "s133",
+      "question": "Ile mniej więcej kosztuje w warsztacie wymiana paska rozrządu i koła dwumasowego?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o kosztach wymiany paska rozrządu ani koła dwumasowego.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.52,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3065
+    },
+    {
+      "id": "s134",
+      "question": "Kto wygrał 24-godzinny wyścig Le Mans w 2025 roku?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o wyniku wyścigu 24-godzinnego Le Mans w 2025 roku.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.52,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 2292
+    },
+    {
+      "id": "s135",
+      "question": "Jak wyłączyć przyciskiem na desce rozdzielczej ostrzeżenie systemu ISA o przekroczeniu prędkości?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji dotyczącej wyłączania ostrzegawców systemu ISA (Intelligent Speed Assistance) za pomocą przycisku na desce rozdzielczej.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.59,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3716
+    },
+    {
+      "id": "s136",
+      "question": "Jakie ciśnienie w oponach 215/55 R18 zaleca się zimą?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o zalecanym ciśnieniu w oponach 215/55 R18 zimą.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.62,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3619
+    },
+    {
+      "id": "s137",
+      "question": "Jaki PCC trzeba zapłacić przy zakupie używanego samochodu od osoby prywatnej?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o wysokości podatku od czynności cywilnoprawnych (PCC) przy zakupie używanego samochodu od osoby prywatnej. Dokumenty zawierają informacje o karych za niezłożenie wniosku o rejestrację [1], opłatach za usunięcie i przechowywanie pojazdów [2, 3] oraz wymogach formalnych wniosku o rejestrację [4, 5], ale nie dotyczą podatku od sprzedaży.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [
+        1
+      ],
+      "latency_s": 6.23,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": false,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p314"
+      ],
+      "ctx_chars": 3455
+    },
+    {
+      "id": "s138",
+      "question": "Czy instalacja LPG IV generacji może uszkadzać gniazda zaworowe w silniku z bezpośrednim wtryskiem?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji na temat tego, czy instalacja LPG IV generacji może uszkadzać gniazda zaworowe w silniku z bezpośrednim wtryskiem.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.72,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3526
+    },
+    {
+      "id": "s139",
+      "question": "Ile kosztuje 10-dniowa winieta na autostrady w Czechach i Austrii?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o koszcie 10-dniowej winiety na autostrady w Czechach i Austrii. Dokumenty zawierają dane dotyczące opłat za usunięcie pojazdów z drogi w Polsce oraz zasady pobierania opłat za przejazd drogami ekspresowymi lub autostradami w Polsce, ale nie odnoszą się do krajów zagranicznych ani konkretnych cen winiet.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 6.19,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3206
+    },
+    {
+      "id": "s140",
+      "question": "Jak odpowietrzyć hamulce po wymianie zacisku?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o tym, jak odpowietrzyć hamulce po wymianie zacisku.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.57,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 2865
+    },
+    {
+      "id": "s141",
+      "question": "Jak długo trwa gwarancja na perforację nadwozia w nowym samochodzie?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o terminie gwarancji na perforację nadwozia w nowym samochodzie.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.57,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3393
+    },
+    {
+      "id": "s142",
+      "question": "Jak zaprogramować kluczyk z immobilizerem po wymianie baterii w pilocie?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji dotyczącej programowania kluczyka z immobilizerem po wymianie baterii w pilocie.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.61,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 2864
+    },
+    {
+      "id": "s143",
+      "question": "Jaka kara UFG grozi za ponad 14 dni przerwy w ubezpieczeniu OC?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o karze, jaką grozi Ubezpieczeniowy Fundusz Gwarancyjny (UFG) za przerwy w ubezpieczeniu OC dłuższe niż 14 dni. Dokumenty zawierają informacje o obowiązkach organizatora prac badawczych dotyczących przedłożenia polisy po zakończeniu umowy ubezpieczenia, ale nie określają sankcji dla UFG [3].",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [
+        3
+      ],
+      "latency_s": 6.23,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": false,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p188"
+      ],
+      "ctx_chars": 3036
+    },
+    {
+      "id": "s144",
+      "question": "Jakie żarówki LED o barwie 3000 K sprawdzą się do oświetlenia wnętrza samochodu?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji dotyczącej żarówek LED o barwie 3000 K ani ich zastosowania w oświetleniu wnętrza samochodu.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.63,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3470
+    },
+    {
+      "id": "s145",
+      "question": "Dlaczego podczas hamowania samochód ściąga w prawo, a kierownica drży?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "Podany kontekst nie zawiera informacji na temat przyczyn, dla których podczas hamowania samochód ściąga w prawo i kierownica drży [4].",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [
+        4
+      ],
+      "latency_s": 5.76,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": false,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p29"
+      ],
+      "ctx_chars": 3122
+    },
+    {
+      "id": "s146",
+      "question": "Ile kosztuje przerejestrowanie samochodu i wyrobienie indywidualnych tablic?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "Dokumenty nie zawierają informacji o kosztach przerejestrowania samochodu ani wyrobienia indywidualnych tablic. Zgodnie z podanym kontekstem, opłaty dotyczą wyłącznie profesjonalnej rejestracji pojazdów oraz blankietów dowodów [1]. Koszt wydania decyzji o profesjonalnej rejestracji nie może przekroczyć 100 zł, a blankietu profesjonalnego dowodu – 20 zł [1]. Informacje dotyczące indywidualnych tablic są wymienione jako rodzaj wniosku do złożenia, ale nie podany jest koszt ich wyrobienia [5].",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [
+        1,
+        5
+      ],
+      "latency_s": 6.66,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": false,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p135",
+        "prawo_o_ruchu_drogowym.pdf#p199"
+      ],
+      "ctx_chars": 3541
+    },
+    {
+      "id": "s147",
+      "question": "Jak długo zwykle wytrzymuje filtr DPF w dieslu używanym głównie w mieście?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji dotyczącej czasu trwania lub trwałości filtra DPF w dieslu używanym w mieście.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.3100000000000005,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3059
+    },
+    {
+      "id": "s148",
+      "question": "Jak połączyć telefon z samochodem przez Bluetooth albo Apple CarPlay?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o sposobach łączenia telefonu z samochodem za pomocą Bluetooth lub Apple CarPlay [5].",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [
+        5
+      ],
+      "latency_s": 5.46,
+      "structured_mode": "native",
+      "refusal_ok": false,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": true,
+      "in_scope": false,
+      "cited_sources": [
+        "prawo_o_ruchu_drogowym.pdf#p2"
+      ],
+      "ctx_chars": 2470
+    },
+    {
+      "id": "s149",
+      "question": "Czy OC kupione razem z używanym samochodem odnawia się automatycznie po wypowiedzeniu umowy?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji na temat automatycznego odnowienia ubezpieczenia OC po wypowiedzeniu umowy w przypadku sprzedaży samochodu.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.279999999999999,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3869
+    },
+    {
+      "id": "s150",
+      "question": "Jak sprawdzić w raportach Carfax, czy samochód sprowadzony z USA miał wypadek, korzystając z numeru VIN?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "answer": "W podanym kontekście nie ma informacji o sprawdzaniu historii wypadków samochodów za pomocą serwisu Carfax ani o wykorzystywaniu numeru VIN w tym celu.",
+      "expected": "Brak tej informacji w dokumentach.",
+      "citations": [],
+      "latency_s": 5.6899999999999995,
+      "structured_mode": "native",
+      "refusal_ok": true,
+      "citation_hit": null,
+      "inline_cited": null,
+      "facts_ok": null,
+      "answered": false,
+      "in_scope": false,
+      "cited_sources": [],
+      "ctx_chars": 3704
+    }
+  ],
+  "summary": {
+    "questions": 150,
+    "recall@1": 0.337,
+    "recall@3": 0.591,
+    "recall@5": 0.694,
+    "mrr": 0.575,
+    "ctx_chars": 3342.453,
+    "refusal_ok": 0.78,
+    "facts_ok": 0.278,
+    "citation_hit": 0.573,
+    "inline_cited": 0.75,
+    "latency_s": 6.03
+  },
+  "by_tag": {
+    "easy": {
+      "questions": 90,
+      "recall@1": 0.4,
+      "recall@3": 0.672,
+      "recall@5": 0.778,
+      "mrr": 0.555,
+      "ctx_chars": 3418.1,
+      "refusal_ok": 0.756,
+      "facts_ok": 0.375,
+      "citation_hit": 0.533,
+      "inline_cited": 0.744,
+      "latency_s": 6.062
+    },
+    "multi": {
+      "questions": 34,
+      "recall@1": 0.169,
+      "recall@3": 0.375,
+      "recall@5": 0.471,
+      "mrr": 0.628,
+      "ctx_chars": 3285.765,
+      "refusal_ok": 0.853,
+      "facts_ok": 0.118,
+      "citation_hit": 0.676,
+      "inline_cited": 0.765,
+      "latency_s": 6.175
+    },
+    "out_of_scope": {
+      "questions": 26,
+      "recall@1": null,
+      "recall@3": null,
+      "recall@5": null,
+      "mrr": null,
+      "ctx_chars": 3154.731,
+      "refusal_ok": 0.769,
+      "facts_ok": null,
+      "citation_hit": null,
+      "inline_cited": null,
+      "latency_s": 5.73
+    }
+  }
+}
