@@ -10,6 +10,11 @@ Starter RAG dla studentów kursu „Inżynieria dużych modeli językowych” (W
 jawne rozwiązania zamiast sprytnych abstrakcji. Repo musi działać na laptopach 8–16 GB
 (macOS/Windows/Linux).
 
+To repo jest projektem zespołowym zbudowanym na starterze: **asystent prawa o ruchu drogowym
+i taryfikatorów** (mandaty, punkty karne, znaki) – szczegóły w `README.md`. Dane źródłowe to akty
+prawne z ISAP w `data/raw` (stan na 14.11.2026). Złoty zbiór to `eval/golden_set.jsonl`: 150 pytań
+(easy / multi / out_of_scope) ze źródłami na poziomie stron (`plik.pdf#pN`).
+
 ## Architektura
 
 ```
@@ -18,7 +23,7 @@ cli.py ──► ingest.py ──► normalize.py ──► chunking.py ──�
    ├─► generate.py ──► retrieve.py ──► embeddings.py, store.py
    │        └────────► structured.py ──► llm.py (OpenAI SDK, base_url z .env)
    ├─► agent.py ────► retrieve.py (narzędzie search_docs), llm.py
-   ├─► eval.py ─────► retrieve.py, generate.py
+   ├─► eval.py ─────► retrieve.py, generate.py, grading.py (ocena odpowiedzi, arkusz CSV)
    └─► check.py ────► wszystko powyżej (smoke test)
 config.py – jedyne źródło ustawień (dataclass `Settings` z .env)
 ```
@@ -71,7 +76,10 @@ także `make eval` i porównaj z poprzednim wynikiem w `eval/results/`.
 - **Nie dodawaj LangChaina, LlamaIndexa ani innych frameworków RAG/agentowych** – cały sens repo
   to jawny, zrozumiały kod. LLM i embeddingi wyłącznie przez SDK `openai` z `base_url`.
 - **Nie instaluj niczego globalnie** (`pip install`, `brew install`, `npm -g`) bez pytania użytkownika.
-- **Nie commituj** `.env`, kluczy API, `data/raw/*` (poza `manifest.json`/`.gitkeep`), `eval/results/*`, `.qdrant/`.
+- **Nie commituj** `.env`, kluczy API, `eval/results/*`, `.qdrant/`. Wyjątek: PDF-y w `data/raw` są
+  w repo celowo (publiczne akty prawne) – nie usuwaj ich z gita.
+- **Nie zmieniaj oczekiwanych odpowiedzi** w `eval/golden_set.jsonl` bez zgody zespołu – zestaw jest
+  zamrożony przed pomiarem bazowym, a porównania przed/po wymagają tej samej wersji.
 - Nie zmieniaj `EMBED_MODEL` w kodzie ani domyślnych wartości bez ponownego ingestu i aktualizacji README.
 - Nie ustawiaj domyślnie thinkingu (`LLM_REASONING_EFFORT`) na nic innego niż `none` – qwen3.5
   z thinkingiem odpowiada ~100× wolniej.

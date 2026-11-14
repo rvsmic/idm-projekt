@@ -91,6 +91,7 @@ SHORT_HEADERS = {
     "mrr": "MRR",
     "ctx_chars": "ctx",
     "refusal_ok": "odm.",
+    "facts_ok": "liczby",
     "citation_hit": "cyt.",
     "inline_cited": "[n]",
     "latency_s": "t[s]",
@@ -128,11 +129,23 @@ def cmd_eval(args: argparse.Namespace) -> None:
         *(format_cell(summary.get(c)) for c in metric_cols),
     )
     console.print(table)
+    if by_tag := results.get("by_tag"):
+        tag_table = Table(title="Średnie per kategoria")
+        tag_table.add_column("kategoria", no_wrap=True)
+        tag_table.add_column("pytań", justify="right")
+        for col in metric_cols:
+            header = SHORT_HEADERS.get(col, col.replace("recall@", "R@"))
+            tag_table.add_column(escape(header), justify="right", no_wrap=True)
+        for tag, s in by_tag.items():
+            values = (format_cell(s.get(c)) for c in metric_cols)
+            tag_table.add_row(tag, str(s["questions"]), *values)
+        console.print(tag_table)
     legend = "R@k = recall@k · MRR = mean reciprocal rank · ctx = znaki kontekstu w top-k"
     if args.generate:
         legend += (
             " · odm. = poprawna odmowa/odpowiedź · cyt. = cytat z oczekiwanego źródła"
             " · [n] = znaczniki źródeł w tekście"
+            " · liczby = liczby z oczekiwanej odpowiedzi obecne w odpowiedzi"
         )
     console.print(f"[dim]{escape(legend)}[/]")
 
@@ -141,6 +154,33 @@ def cmd_eval(args: argparse.Namespace) -> None:
         label += f"_{settings.llm_model.replace(':', '-').replace('/', '-')}"
     path = save_results(results, settings, Path("eval/results"), label)
     console.print(f"[dim]Zapisano: {path}[/]")
+    if args.generate:
+        from rag.grading import write_grading_sheet
+
+        sheet = write_grading_sheet(results["rows"], path.with_name(f"{path.stem}_ocena.csv"))
+        console.print(f"[dim]Arkusz do oceny: {sheet} → potem: uv run rag grade {sheet}[/]")
+
+
+def cmd_grade(args: argparse.Namespace) -> None:
+    from rag.grading import GRADE_HEADERS, grade_rows, grades_to_markdown, summarize_grades
+
+    sheet = Path(args.sheet)
+    if not sheet.exists():
+        raise RuntimeError(f"Nie ma pliku {sheet}. Podaj arkusz …_ocena.csv z eval/results/.")
+    summary = summarize_grades(sheet)
+    table = Table(title=f"Ocena odpowiedzi: {sheet.name}")
+    for header in GRADE_HEADERS:
+        table.add_column(header, justify="left" if header == "kategoria" else "right")
+    rows = grade_rows(summary)
+    for row in rows[:-1]:
+        table.add_row(*row)
+    table.add_section()
+    table.add_row(*rows[-1])
+    console.print(table)
+    out = sheet.with_name(f"{sheet.stem}_wynik.md")
+    markdown = grades_to_markdown(summary, f"Ocena odpowiedzi · {sheet.name}")
+    out.write_text(markdown, encoding="utf-8")
+    console.print(f"[dim]Zapisano: {out}[/]")
 
 
 def cmd_check(_: argparse.Namespace) -> None:
@@ -183,10 +223,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_agent)
 
     p = sub.add_parser("eval", help="ewaluacja na złotym zbiorze")
-    p.add_argument("--golden", default="eval/golden_sample.jsonl")
+    p.add_argument("--golden", default="eval/golden_set.jsonl")
     p.add_argument("--generate", action="store_true", help="oceniaj też odpowiedzi (wolniej)")
     p.add_argument("--collection")
     p.set_defaults(func=cmd_eval)
+
+    p = sub.add_parser("grade", help="podsumuj ocenę odpowiedzi z arkusza CSV (po eval --generate)")
+    p.add_argument("sheet", help="arkusz …_ocena.csv z eval/results/")
+    p.set_defaults(func=cmd_grade)
 
     p = sub.add_parser("check", help="smoke test środowiska")
     p.set_defaults(func=cmd_check)

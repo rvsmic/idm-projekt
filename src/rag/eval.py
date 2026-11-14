@@ -17,7 +17,10 @@ Metryki generacji (`--generate`):
 - refusal_ok: model odpowiedział na pytanie z dokumentów / odmówił na pytanie spoza nich,
 - citation_hit: wśród cytowanych chunków jest oczekiwane źródło,
 - inline_cited: odpowiedź ma w tekście znaczniki [n] przy twierdzeniach,
-- latency_s: czas retrieval + generacja.
+- latency_s: czas retrieval + generacja,
+- facts_ok: liczby z jednostkami (zł, pkt, km/h, m…) z oczekiwanej odpowiedzi występują
+  w odpowiedzi systemu – przybliżenie poprawności; ostateczną ocenę wystawia człowiek
+  w arkuszu CSV (`rag.grading`, komenda `rag grade`).
 """
 
 from __future__ import annotations
@@ -31,6 +34,7 @@ from typing import Any
 
 from rag.config import Settings
 from rag.generate import answer_question
+from rag.grading import facts_match
 from rag.retrieve import Hit, retrieve
 
 
@@ -93,6 +97,7 @@ def evaluate(
             cited = {sid for h in result.cited_hits() for sid in h.source_ids}
             row |= {
                 "answer": result.answer.answer,
+                "expected": item.answer,
                 "citations": result.cited_numbers,
                 "latency_s": result.retrieve_s + result.generate_s,
                 "structured_mode": result.mode,
@@ -101,6 +106,14 @@ def evaluate(
                 "citation_hit": bool(cited & set(item.source_ids)) if item.source_ids else None,
                 # Czy odpowiedź ma znaczniki [n] w tekście (tylko dla pytań z odpowiedzią).
                 "inline_cited": result.has_inline_citations if item.source_ids else None,
+                # Liczby z jednostkami z oczekiwanej odpowiedzi obecne w odpowiedzi systemu.
+                "facts_ok": (
+                    facts_match(item.answer, result.answer.answer) if item.source_ids else None
+                ),
+                # Pola do arkusza ręcznej oceny (`rag.grading.write_grading_sheet`).
+                "answered": result.answered_from_context,
+                "in_scope": bool(item.source_ids),
+                "cited_sources": sorted(cited),
             }
         row["ctx_chars"] = sum(len(h.text) for h in hits[: settings.top_k])
         if item.source_ids:
@@ -109,7 +122,7 @@ def evaluate(
                 row[f"recall@{k}"] = recall_at_k(retrieved, item.source_ids, k)
             row["mrr"] = reciprocal_rank(retrieved, item.source_ids)
         rows.append(row)
-    return {"rows": rows, "summary": summarize(rows, ks)}
+    return {"rows": rows, "summary": summarize(rows, ks), "by_tag": summarize_by_tag(rows, ks)}
 
 
 def _mean(rows: list[dict[str, Any]], key: str) -> float | None:
@@ -120,10 +133,28 @@ def _mean(rows: list[dict[str, Any]], key: str) -> float | None:
 def summarize(rows: list[dict[str, Any]], ks: tuple[int, ...]) -> dict[str, Any]:
     """Średnie metryk po wszystkich pytaniach."""
     summary: dict[str, Any] = {"questions": len(rows)}
-    keys = ["mrr", "ctx_chars", "refusal_ok", "citation_hit", "inline_cited", "latency_s"]
+    keys = [
+        "mrr",
+        "ctx_chars",
+        "refusal_ok",
+        "facts_ok",
+        "citation_hit",
+        "inline_cited",
+        "latency_s",
+    ]
     for key in [*(f"recall@{k}" for k in ks), *keys]:
         summary[key] = _mean(rows, key)
     return summary
+
+
+def summarize_by_tag(rows: list[dict[str, Any]], ks: tuple[int, ...]) -> dict[str, dict[str, Any]]:
+    """Średnie metryk osobno dla każdej kategorii (tagu), np. easy / multi / out_of_scope.
+
+    Sama średnia ogólna ukrywa, że pytania wymagające kilku źródeł zwykle wypadają dużo gorzej
+    niż proste. Pytanie z kilkoma tagami wlicza się do każdej z nich.
+    """
+    tags = sorted({tag for row in rows for tag in row.get("tags", [])})
+    return {tag: summarize([r for r in rows if tag in r.get("tags", [])], ks) for tag in tags}
 
 
 def to_markdown(results: dict[str, Any], title: str) -> str:
@@ -137,6 +168,13 @@ def to_markdown(results: dict[str, Any], title: str) -> str:
         lines.append(f"| {r['id']} | {r['question']} | {values} |")
     means = " | ".join(f"**{format_cell(summary[c])}**" for c in cols)
     lines.append(f"| **średnia** | {summary['questions']} pytań | {means} |")
+    if by_tag := results.get("by_tag"):
+        header = "| kategoria | pytań | " + " | ".join(cols) + " |"
+        lines += ["", "## Średnie per kategoria", "", header]
+        lines.append("|" + "---|" * (len(cols) + 2))
+        for tag, s in by_tag.items():
+            values = " | ".join(format_cell(s.get(c)) for c in cols)
+            lines.append(f"| {tag} | {s['questions']} | {values} |")
     return "\n".join(lines) + "\n"
 
 
