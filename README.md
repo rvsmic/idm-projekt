@@ -89,9 +89,28 @@ Przed pierwszym uruchomieniem ustaw zmienną systemową `OLLAMA_CONTEXT_LENGTH=8
 
 ## 6. Wynik bazowy (E1)
 
-> Do uzupełnienia po pierwszym pomiarze.
+Pomiar wykonano 14.11.2026 na całym zbiorze `eval/golden_set.jsonl` (150 pytań).
 
-- **Konfiguracja:** LLM `…`, embedding `qwen3-embedding:0.6b`, chunking `recursive` 800/120, `TOP_K=5`, structured output `…`
-- **Retrieval:** recall@1 / recall@3 / recall@5, MRR - …
-- **Odpowiedzi:** poprawne / błędne / poprawne odmowy - osobno dla `easy`, `multi` i `out_of_scope`
-- **Pliki z wynikami:** `eval/baseline/` - wyniki (`.json`), raport (`.md`), arkusz ocen (`_ocena.csv`) i jego podsumowanie (`_ocena_wynik.md`)
+- **Konfiguracja:** LLM `qwen3.5:4b`, embedding `qwen3-embedding:0.6b`, chunking
+  `recursive` (800/120), `TOP_K=5`, structured output `auto` (w pomiarze użyto native).
+- **Retrieval:**
+
+  | kategoria | pytań | recall@1 | recall@3 | recall@5 | MRR |
+  |---|---:|---:|---:|---:|---:|
+  | `easy` | 90 | 0.40 | 0.67 | 0.78 | 0.56 |
+  | `multi` | 34 | 0.17 | 0.38 | 0.47 | 0.63 |
+  | `out_of_scope` | 26 | — | — | — | — |
+
+- **Odpowiedzi:**
+
+  | kategoria | pytań | poprawne | błędne | poprawne odmowy | trafność |
+  |---|---:|---:|---:|---:|---:|
+  | `easy` | 90 | 40 | 50 | 0 | 44% |
+  | `multi` | 34 | 2 | 32 | 0 | 6% |
+  | `out_of_scope` | 26 | 0 | 0 | 26 | 100% |
+  | **razem** | **150** | **42** | **82** | **26** | **45%** |
+
+- **Pliki z wynikami:** [JSON z odpowiedziami](eval/baseline/20261114-170738_golden_set_docs_qwen3.5-4b.json),
+  [raport retrieval](eval/baseline/20261114-170738_golden_set_docs_qwen3.5-4b.md),
+  [arkusz ocen](eval/baseline/20261114-170738_golden_set_docs_qwen3.5-4b_ocena.csv) i
+  [podsumowanie ocen](eval/baseline/20261114-170738_golden_set_docs_qwen3.5-4b_ocena_wynik.md).
