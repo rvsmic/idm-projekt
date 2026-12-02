@@ -19,8 +19,9 @@ prawne z ISAP w `data/raw` (stan na 14.11.2026). Złoty zbiór to `eval/golden_s
 
 ```
 cli.py ──► ingest.py ──► normalize.py ──► chunking.py ──► embeddings.py ──► store.py (Qdrant)
-   │
+   │            └────► legal_chunking.py (CHUNKING=legal, E2)
    ├─► generate.py ──► retrieve.py ──► embeddings.py, store.py
+   │                       └────────► query_rewrite.py (QUERY_STRATEGY=decompose, E2) ──► llm.py
    │        └────────► structured.py ──► llm.py (OpenAI SDK, base_url z .env)
    ├─► agent.py ────► retrieve.py (narzędzie search_docs), llm.py
    ├─► eval.py ─────► retrieve.py, generate.py, grading.py (ocena odpowiedzi, arkusz CSV)

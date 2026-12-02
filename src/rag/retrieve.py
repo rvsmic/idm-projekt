@@ -39,6 +39,12 @@ class Hit:
         return label
 
 
+# Ile kandydatów pobieramy dla KAŻDEGO zapytania przy dekompozycji (przed fuzją RRF).
+CANDIDATES_PER_QUERY = 10
+# Stała k w RRF: score = Σ 1 / (RRF_K + pozycja). 60 to wartość z oryginalnej publikacji RRF.
+RRF_K = 60
+
+
 def retrieve(
     query: str,
     settings: Settings,
@@ -46,23 +52,86 @@ def retrieve(
     collection: str | None = None,
     filters: dict[str, Any] | None = None,
 ) -> list[Hit]:
-    """Zwraca top-k chunków najbardziej podobnych do zapytania."""
+    """Zwraca top-k chunków najbardziej podobnych do zapytania.
+
+    Przy `QUERY_STRATEGY=decompose` robi retrieval dla pytania ORAZ zapytań pomocniczych
+    z `query_rewrite.decompose_query` i łączy listy wyników przez RRF (`rrf_fuse`).
+    """
     k = k or settings.top_k
     collection = collection or settings.collection
-    client = get_client(settings.qdrant_url)
 
-    # TODO(query-rewriting): query = rewrite_query(query, settings)
+    if settings.query_strategy == "decompose":
+        from rag.query_rewrite import decompose_query  # import tu: moduł woła LLM
+
+        queries = [query, *decompose_query(query, settings)]
+        candidates = max(k, CANDIDATES_PER_QUERY)
+        rankings = [dense_search(q, settings, candidates, collection, filters) for q in queries]
+        hits = rrf_fuse(rankings, k)
+    else:
+        hits = dense_search(query, settings, k, collection, filters)
+    # TODO(hybrid): zamiast `dense_search` wywołaj `hybrid_search(...)`.
+    # TODO(reranking): pobierz więcej kandydatów (np. 20) i wywołaj `rerank(query, hits, k)`.
+    _check_embed_model(hits, settings)
+    return hits
+
+
+def dense_search(
+    query: str,
+    settings: Settings,
+    k: int,
+    collection: str,
+    filters: dict[str, Any] | None = None,
+) -> list[Hit]:
+    """Pojedyncze wyszukiwanie dense: embedding zapytania → top-k z Qdranta."""
+    client = get_client(settings.qdrant_url)
     vector = embed_query(query, settings)
     points = search(client, collection, vector, k=k, query_filter=build_filter(filters))
-    # TODO(hybrid): zamiast `search` wywołaj `hybrid_search(...)`.
-    # TODO(reranking): pobierz więcej kandydatów (np. 20) i wywołaj `rerank(query, hits, k)`.
-
     hits = []
     for p in points:
         payload = dict(p.payload or {})
         hits.append(Hit(text=payload.pop("text", ""), score=p.score, metadata=payload))
-    _check_embed_model(hits, settings)
     return hits
+
+
+def _hit_key(hit: Hit) -> tuple[Any, ...]:
+    """Tożsamość chunka (ten sam chunk znaleziony przez dwa zapytania = jeden kandydat)."""
+    m = hit.metadata
+    return (m.get("source"), m.get("chunking"), m.get("chunk_index"), hit.text[:50])
+
+
+def rrf_fuse(
+    rankings: list[list[Hit]], k: int, rrf_k: int = RRF_K, keep_top_of_each: bool = True
+) -> list[Hit]:
+    """Reciprocal Rank Fusion: łączy kilka rankingów w jeden.
+
+    Każdy chunk dostaje Σ 1 / (rrf_k + pozycja) po wszystkich rankingach, w których wystąpił.
+    Liczy się tylko POZYCJA, nie surowy score – dzięki temu można łączyć wyniki różnych
+    zapytań (albo różnych metod, np. dense + BM25), których score'y są nieporównywalne.
+    Chunk wysoko w kilku rankingach wygrywa z chunkiem wysoko tylko w jednym.
+
+    `keep_top_of_each`: najlepszy chunk KAŻDEGO rankingu trafia do wyniku, nawet jeśli
+    w samym RRF przegrałby z chunkami „średnio wysoko w kilku listach”. Przy dekompozycji
+    to ważne: zapytanie o punkty karne zwykle trafia tylko w taryfikator punktów (jedna lista),
+    a bez tej gwarancji jego wynik wypadłby z top-k. Działa, gdy rankingów jest ≤ k.
+    `Hit.score` w wyniku to score RRF (nie cosine similarity).
+    """
+    scores: dict[tuple[Any, ...], float] = {}
+    best: dict[tuple[Any, ...], Hit] = {}
+    for ranking in rankings:
+        for rank, hit in enumerate(ranking, start=1):
+            key = _hit_key(hit)
+            scores[key] = scores.get(key, 0.0) + 1.0 / (rrf_k + rank)
+            best.setdefault(key, hit)
+    by_score = sorted(scores, key=lambda key: scores[key], reverse=True)
+
+    chosen: list[tuple[Any, ...]] = []
+    if keep_top_of_each and len(rankings) <= k:
+        chosen = list(dict.fromkeys(_hit_key(r[0]) for r in rankings if r))
+    chosen += [key for key in by_score if key not in chosen][: k - len(chosen)]
+    chosen.sort(key=lambda key: scores[key], reverse=True)
+    return [
+        Hit(text=best[key].text, score=scores[key], metadata=best[key].metadata) for key in chosen
+    ]
 
 
 def _check_embed_model(hits: list[Hit], settings: Settings) -> None:
@@ -155,6 +224,8 @@ def rewrite_query(query: str, settings: Settings) -> str:
     - rewrite: poproś LLM (`llm.llm_client`, temperature=0) o jedno zwięzłe zapytanie
       w języku dokumentów, bez grzeczności i dygresji;
     - multi-query: wygeneruj 3 warianty, zrób retrieval dla każdego i połącz wyniki (RRF);
+      ZROBIONE w E2 jako dekompozycja: `query_rewrite.decompose_query` + `rrf_fuse`
+      (`QUERY_STRATEGY=decompose`);
     - HyDE: wygeneruj hipotetyczną odpowiedź i zrób embedding JEJ zamiast pytania.
     Jak sprawdzić: `make eval`; zwróć uwagę na pytania wymagające połączenia kilku źródeł.
     """

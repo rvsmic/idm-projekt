@@ -114,3 +114,71 @@ Pomiar wykonano 14.11.2026 na całym zbiorze `eval/golden_set.jsonl` (150 pytań
   [raport retrieval](eval/baseline/20261114-170738_golden_set_docs_qwen3.5-4b.md),
   [arkusz ocen](eval/baseline/20261114-170738_golden_set_docs_qwen3.5-4b_ocena.csv) i
   [podsumowanie ocen](eval/baseline/20261114-170738_golden_set_docs_qwen3.5-4b_ocena_wynik.md).
+
+## 7. Etap 2 (E2): zaawansowany RAG
+
+Analiza wyniku E1 pokazała trzy źródła błędów:
+
+1. **Pytania `multi` przegrywają w retrievalu**: jedno zapytanie zwraca top-5 i przeważnie nie
+   trafia we wszystkie trzy dokumenty (przepis, mandat, punkty); 31 z 34 pytań miało niepełny
+   retrieval (recall@5 = 0.47).
+2. **Chunki tracą kontekst**: chunking po stronach PDF rozcina artykuły, a wiersz taryfikatora
+   („o 11–15 km/h 100”) nie wie, z którego działu pochodzi. Model mylił np. stawki dla pojazdu
+   mechanicznego (1500 zł) i innego niż mechaniczny (50–500 zł).
+3. **Model źle czyta poprawny kontekst**: 33 z 70 pytań `easy` z pełnym retrievalem miało błędną
+   odpowiedź (pomylone pozycje wyliczeń i tabel, odmowy mimo odpowiedzi w kontekście).
+
+Każda technika jest osobną funkcją włączaną w `.env`; domyślne wartości odtwarzają E1.
+
+| Technika | Ustawienie | Kod | Cel |
+|---|---|---|---|
+| **Chunking wg struktury + nagłówki kontekstowe** | `CHUNKING=legal` (ingest) | `src/rag/legal_chunking.py` | Jednostką jest artykuł / paragraf / wiersz taryfikatora punktów; chunk zaczyna się nagłówkiem `[tytuł dokumentu › dział › część › Art. N]`; `source_ids` = wszystkie strony chunka. Długie artykuły cięte przed początkiem ustępu/punktu. |
+| **Dekompozycja zapytania + RRF** | `QUERY_STRATEGY=decompose` | `src/rag/query_rewrite.py`, `retrieve.rrf_fuse` | LLM rozbija pytanie na 1–3 zapytania językiem przepisów (przepis / grzywna / punkty), retrieval dla każdego, fuzja Reciprocal Rank Fusion z gwarancją, że najlepszy wynik każdego zapytania trafia do kontekstu. |
+| **Prompt dla aktów prawnych** | `PROMPT_STYLE=legal` | `generate.SYSTEM_PROMPT_LEGAL` | Opis źródeł, zapis „1500 / 3000” (recydywa), czytanie właściwego wiersza tabeli, częściowa odpowiedź zamiast odmowy. |
+
+### Jak uruchomić pomiary
+
+Wartości z powłoki mają pierwszeństwo przed `.env`, więc kolejne warianty puszczamy bez edycji
+pliku (Windows: zmieniamy wartości w `.env`). Wynik E1 zostaje w kolekcji `docs`, chunking
+`legal` idzie do osobnej kolekcji `docs_legal`.
+
+```bash
+# 0. jednorazowo: indeks z chunkingiem legal (osobna kolekcja, E1 zostaje nietknięte)
+uv run rag ingest --chunking legal --collection docs_legal --recreate
+
+# 1. ablacja retrievalu (szybko, bez ręcznej oceny): recall@k i MRR per kategoria
+uv run rag eval                                                            # E1 – kontrola
+uv run rag eval --collection docs_legal                                    # + chunking legal
+QUERY_STRATEGY=decompose uv run rag eval                                   # + decompose
+QUERY_STRATEGY=decompose uv run rag eval --collection docs_legal           # legal + decompose
+
+# 2. pomiar końcowy z generacją (wszystkie trzy techniki) i ręczna ocena arkusza
+QUERY_STRATEGY=decompose PROMPT_STYLE=legal uv run rag eval --generate --collection docs_legal
+uv run rag grade eval/results/<plik>_ocena.csv
+```
+
+Wyniki, które idą do raportu, przenosimy do `eval/e2/` (jak `eval/baseline/` dla E1).
+Konfiguracja każdego przebiegu jest zapisana w JSON-ie wyników (`config`), a nazwa pliku zawiera
+kolekcję i włączone techniki.
+
+Uwagi do porównania:
+- `ctx_chars` w `legal` jest nieco większe niż w E1 (nagłówek kontekstowy ~100–200 znaków na chunk);
+  chunk przechodzący przez dwie strony liczy się jako trafienie obu (`source_ids`).
+- `decompose` to +1 wywołanie LLM na pytanie (dłuższy czas odpowiedzi – raportujemy `latency_s`).
+- Golden set i model (`qwen3.5:4b`) bez zmian – porównanie przed/po na tym samym zestawie.
+
+### Oczekiwania i ryzyka (przed pomiarem)
+
+Spodziewamy się wzrostu recall@5 dla `multi` (chunking `legal` + `decompose`)
+oraz poprawności odpowiedzi dla `easy` i `multi` (chunking `legal` + prompt `legal`). Na co uważać przy analizie wyników:
+- **`out_of_scope` (E1: 100%)** – prompt `legal` zachęca do odpowiedzi częściowej zamiast odmowy,
+  a `decompose` dokłada więcej „podobnych” fragmentów; model może częściej odpowiadać na pytania
+  spoza zakresu. Przy wyraźnym spadku – doprecyzować warunek odmowy w `SYSTEM_PROMPT_LEGAL`.
+- **Jakość dekompozycji na `qwen3.5:4b`** – mały model może generować słabe podzapytania i zaszumiać
+  kontekst; przy błędzie structured output retrieval wraca do samego pytania. Warto podejrzeć
+  podzapytania: `uv run rag -v ask "..."`.
+- **Nagłówki kontekstowe** mogą rozmyć embedding krótkich chunków – efekt chunkingu `legal` widać
+  w ablacji retrievalu.
+
+Ablacja (E1 → +chunking `legal` → +`decompose` → oba → +prompt `legal`) pokazuje wkład każdej techniki; także pogorszenie w jednej
+kategorii jest wynikiem do raportu.

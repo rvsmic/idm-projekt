@@ -15,7 +15,9 @@ from urllib.parse import urlparse
 from dotenv import load_dotenv
 
 STRUCTURED_OUTPUT_MODES = ("auto", "native", "tool", "prompt")
-CHUNKING_STRATEGIES = ("fixed", "recursive")
+CHUNKING_STRATEGIES = ("fixed", "recursive", "legal")
+QUERY_STRATEGIES = ("none", "decompose")
+PROMPT_STYLES = ("basic", "legal")
 
 
 def _env(name: str, default: str) -> str:
@@ -58,6 +60,9 @@ class Settings:
     chunk_size: int
     chunk_overlap: int
     structured_output: str
+    # E2: dekompozycja pytania na kilka zapytań (`query_rewrite.py`) i wariant promptu generacji.
+    query_strategy: str = "none"
+    prompt_style: str = "basic"
 
     def validate(self) -> None:
         """Sprawdza wartości, które łatwo wpisać błędnie, i rzuca czytelny błąd."""
@@ -67,6 +72,12 @@ class Settings:
             )
         if self.chunking not in CHUNKING_STRATEGIES:
             raise ValueError(f"CHUNKING={self.chunking!r}; dozwolone: {CHUNKING_STRATEGIES}")
+        if self.query_strategy not in QUERY_STRATEGIES:
+            raise ValueError(
+                f"QUERY_STRATEGY={self.query_strategy!r}; dozwolone: {QUERY_STRATEGIES}"
+            )
+        if self.prompt_style not in PROMPT_STYLES:
+            raise ValueError(f"PROMPT_STYLE={self.prompt_style!r}; dozwolone: {PROMPT_STYLES}")
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("CHUNK_OVERLAP musi być mniejszy niż CHUNK_SIZE")
 
@@ -109,6 +120,8 @@ def load_settings(env_file: str | None = ".env") -> Settings:
         chunk_size=int(_env("CHUNK_SIZE", "800")),
         chunk_overlap=int(_env("CHUNK_OVERLAP", "120")),
         structured_output=_env("STRUCTURED_OUTPUT", "auto"),
+        query_strategy=_env("QUERY_STRATEGY", "none"),
+        prompt_style=_env("PROMPT_STYLE", "basic"),
     )
     settings.validate()
     return settings

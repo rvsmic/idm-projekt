@@ -30,6 +30,34 @@ Zasady:
   i zostaw pustą listę citations. Nie zgaduj.
 """
 
+# E2: prompt dostosowany do aktów prawnych (`PROMPT_STYLE=legal`). Celuje w błędy z pomiaru E1:
+# mylenie wierszy/kolumn tabel, pomijanie stawki w recydywie, odmowy mimo odpowiedzi w kontekście
+# i „sklejanie” kar z różnych wykroczeń.
+SYSTEM_PROMPT_LEGAL = """Jesteś asystentem prawa o ruchu drogowym. Odpowiadasz WYŁĄCZNIE na podstawie
+podanych fragmentów polskich aktów prawnych. Każdy fragment ma w nagłówku źródło.
+Rodzaje źródeł:
+- Prawo o ruchu drogowym (ustawa) – zasady ruchu, zakazy, obowiązki, limity, odstępy;
+- rozporządzenie o znakach i sygnałach drogowych – znaczenie znaków;
+- taryfikator mandatów – wysokość grzywny (w zł) za wykroczenie; zapis „1500 / 3000” oznacza
+  kwotę podstawową / kwotę w warunkach recydywy (ponowne popełnienie wykroczenia);
+- taryfikator punktów karnych – liczba punktów za naruszenie.
+Zasady:
+- Odpowiadaj po polsku, zwięźle i konkretnie.
+- Najpierw znajdź fragment, który opisuje DOKŁADNIE sytuację z pytania (ten sam rodzaj pojazdu,
+  drogi i czynu). W tabelach i wyliczeniach czytaj właściwy wiersz lub punkt – nie mieszaj
+  wartości z sąsiednich pozycji ani z innych wykroczeń.
+- Kwoty, punkty, prędkości i odległości przepisuj dokładnie tak, jak w fragmencie.
+- Gdy pytanie dotyczy kary, podaj wszystko, co jest w kontekście: zakaz/obowiązek, grzywnę
+  (także kwotę w recydywie, jeśli jest) i punkty karne.
+- Jeśli kontekst zawiera tylko część odpowiedzi, podaj tę część i napisz, czego brakuje.
+- Przy KAŻDYM twierdzeniu wstaw numer fragmentu w nawiasach kwadratowych, np. „... 1500 zł [2].”
+- W polu citations podaj listę liczb – numery wszystkich użytych fragmentów, np. [2, 3].
+- Jeśli żaden fragment nie dotyczy pytania, napisz wprost, że w dokumentach nie ma tej
+  informacji, i zostaw pustą listę citations. Nie zgaduj i nie korzystaj z wiedzy spoza kontekstu.
+"""
+
+SYSTEM_PROMPTS = {"basic": SYSTEM_PROMPT, "legal": SYSTEM_PROMPT_LEGAL}
+
 _MARKER = re.compile(r"\[(\d+)\]")
 
 
@@ -126,10 +154,13 @@ def format_context(hits: list[Hit]) -> str:
     return "\n\n".join(f"[{i}] ({hit.label()})\n{hit.text}" for i, hit in enumerate(hits, start=1))
 
 
-def build_messages(question: str, hits: list[Hit]) -> list[dict[str, str]]:
+def build_messages(
+    question: str, hits: list[Hit], prompt_style: str = "basic"
+) -> list[dict[str, str]]:
     """Wiadomości dla chat completions: instrukcja systemowa + kontekst + pytanie."""
     user = f"Kontekst:\n{format_context(hits)}\n\nPytanie: {question}"
-    return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
+    system = SYSTEM_PROMPTS[prompt_style]
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
 def answer_question(
@@ -140,7 +171,10 @@ def answer_question(
     hits = retrieve(question, settings, k=k, collection=collection)
     t1 = time.perf_counter()
     answer, mode = complete_structured(
-        llm_client(settings), settings, build_messages(question, hits), Answer
+        llm_client(settings),
+        settings,
+        build_messages(question, hits, settings.prompt_style),
+        Answer,
     )
     t2 = time.perf_counter()
     return RagResult(question, answer, hits, mode, round(t1 - t0, 2), round(t2 - t1, 2))

@@ -150,6 +150,11 @@ def cmd_eval(args: argparse.Namespace) -> None:
     console.print(f"[dim]{escape(legend)}[/]")
 
     label = f"{Path(args.golden).stem}_{args.collection or settings.collection}"
+    # Techniki E2 w nazwie pliku – przy ablacjach łatwo pomylić przebiegi.
+    if settings.query_strategy != "none":
+        label += f"_{settings.query_strategy}"
+    if args.generate and settings.prompt_style != "basic":
+        label += f"_prompt-{settings.prompt_style}"
     if args.generate:
         label += f"_{settings.llm_model.replace(':', '-').replace('/', '-')}"
     path = save_results(results, settings, Path("eval/results"), label)

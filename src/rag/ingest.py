@@ -18,6 +18,7 @@ from pypdf import PdfReader
 from rag.chunking import Block, Chunk, chunk_blocks
 from rag.config import Settings
 from rag.embeddings import embed_documents
+from rag.legal_chunking import default_title, legal_chunks, load_titles
 from rag.normalize import basic_clean, join_split_words, word_counts
 from rag.store import ensure_collection, get_client, upsert_chunks
 
@@ -117,9 +118,18 @@ def build_chunks(paths: list[Path], settings: Settings, strategy: str | None = N
         blocks = normalize_blocks(load_file(path))
         for b in blocks:
             b.metadata["source_ids"] = source_ids_for(b.metadata)
-        file_chunks = chunk_blocks(
-            blocks, strategy, size=settings.chunk_size, overlap=settings.chunk_overlap
-        )
+        if strategy == "legal" and path.suffix.lower() == ".pdf":
+            # E2: podział wg struktury aktu prawnego + nagłówek kontekstowy (legal_chunking.py).
+            title = load_titles(path.parent).get(path.name, default_title(path.name))
+            file_chunks = legal_chunks(
+                blocks, title, size=settings.chunk_size, overlap=settings.chunk_overlap
+            )
+        else:
+            # `legal` dla MD/TXT nie ma sensu (brak artykułów i stron) – wtedy `recursive`.
+            fallback = "recursive" if strategy == "legal" else strategy
+            file_chunks = chunk_blocks(
+                blocks, fallback, size=settings.chunk_size, overlap=settings.chunk_overlap
+            )
         log.info(
             "%s: %d bloków → %d chunków (%s)", path.name, len(blocks), len(file_chunks), strategy
         )
